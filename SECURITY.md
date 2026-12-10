@@ -12,7 +12,7 @@ Never commit any of the following, in skill files, examples, test fixtures, comm
 
 - Credentials: passwords, API keys, tokens, private keys, certificates, `.env` files, and connection strings.
 - Client, project, and employee names that are not already public.
-- Internal hostnames, URLs, IP addresses, and repository names.
+- Internal hostnames, URLs, network addresses, and repository names.
 - Real customer or production data, including database dumps, logs, and screenshots.
 - Private email addresses and phone numbers.
 - Agent session transcripts and local agent settings.
@@ -22,7 +22,7 @@ Use placeholders such as `example.com`, `my_theme`, and `teaser-card`. Generaliz
 Three guards back this up, and none of them replaces reading your own diff:
 
 - The `pre-commit` hook scans staged changes with [gitleaks](https://github.com/gitleaks/gitleaks). Enable the hooks as described in [CONTRIBUTING.md](CONTRIBUTING.md#set-up).
-- The "Secret scan" workflow scans the full history on every push and pull request.
+- The "Secret scan" workflow checks the full history in CI.
 - GitHub push protection rejects pushes that contain known token formats.
 
 Scanners find token formats. They do not recognize a client name or an internal hostname.
