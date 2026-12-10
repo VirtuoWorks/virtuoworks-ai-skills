@@ -27,7 +27,7 @@ Drupal's documentation distinguishes authoring rules from runtime validation. Us
 From the project root, run the bundled PHP CLI against the owning theme or module. Set `skill_dir` to the installed skill path and use the same base asset format as the project.
 
 ```sh
-skill_dir=.agents/skills/drupal-sdc-skill
+skill_dir=.agents/skills/drupal-sdc
 php "$skill_dir/scripts/scaffold.php" --with-unit-test web/themes/custom/my_theme my_theme:card - <<'JSON'
 {"description":"A titled content card.","props":{"title":"string","heading_level":"integer"},"required":["title"],"slots":["body"],"assets":["scss"]}
 JSON

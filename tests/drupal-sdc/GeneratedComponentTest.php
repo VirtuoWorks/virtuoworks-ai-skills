@@ -124,7 +124,7 @@ final class GeneratedComponentTest extends ProviderTestCase {
   private function runGeneratedTest(string $test): array {
     $process = proc_open([
       PHP_BINARY,
-      __DIR__ . '/../vendor/bin/phpunit',
+      __DIR__ . '/../../vendor/bin/phpunit',
       '--no-configuration',
       '--bootstrap',
       __DIR__ . '/GeneratedTestBootstrap.php',

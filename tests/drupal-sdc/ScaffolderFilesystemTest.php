@@ -108,7 +108,14 @@ final class ScaffolderFilesystemTest extends ProviderTestCase {
     $processes = [];
     foreach (['one', 'two'] as $group) {
       $process = proc_open(
-        [PHP_BINARY, __DIR__ . '/../scripts/scaffold.php', '--with-unit-test', $this->provider, self::ID, '-'],
+        [
+          PHP_BINARY,
+          __DIR__ . '/../../skills/drupal-sdc/scripts/scaffold.php',
+          '--with-unit-test',
+          $this->provider,
+          self::ID,
+          '-',
+        ],
         [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
         $pipes,
       );

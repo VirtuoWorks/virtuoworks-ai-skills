@@ -11,32 +11,32 @@ An agent skill for building and reviewing Drupal Single-Directory Components. It
 With Node.js 22.20 or later, run the following from your Drupal project root and select your agent when prompted.
 
 ```sh
-npx skills add VirtuoWorks/drupal-sdc-skill --skill drupal-sdc-skill
+npx skills add VirtuoWorks/virtuoworks-ai-skills --skill drupal-sdc
 ```
 
 Add `-g` to make the skill available across your projects.
 
 ```sh
-npx skills add VirtuoWorks/drupal-sdc-skill --skill drupal-sdc-skill -g
+npx skills add VirtuoWorks/virtuoworks-ai-skills --skill drupal-sdc -g
 ```
 
 Pass `--agent codex` to select Codex directly. See the [skill on skills.sh](https://skills.sh/virtuoworks/drupal-sdc-skill/drupal-sdc-skill) for its listing and install command.
 
 ## Use
 
-- `$drupal-sdc-skill Scaffold a teaser card in my theme for Drupal 10.3 using our Sass build.`
-- `$drupal-sdc-skill Migrate the article teaser to an SDC and preserve field rendering, caching, and behavior.`
-- `$drupal-sdc-skill Audit the custom theme for duplicate components and redundant asset attachments.`
+- `$drupal-sdc Scaffold a teaser card in my theme for Drupal 10.3 using our Sass build.`
+- `$drupal-sdc Migrate the article teaser to an SDC and preserve field rendering, caching, and behavior.`
+- `$drupal-sdc Audit the custom theme for duplicate components and redundant asset attachments.`
 
-Read [SKILL.md](SKILL.md) for the entry point. The references cover [authoring and scaffolding](references/authoring.md), [legacy migration](references/migration.md), and [audits and architecture](references/auditing.md).
+Read [SKILL.md](skills/drupal-sdc/SKILL.md) for the entry point. The references cover [authoring and scaffolding](skills/drupal-sdc/references/authoring.md), [legacy migration](skills/drupal-sdc/references/migration.md), and [audits and architecture](skills/drupal-sdc/references/auditing.md).
 
 For a project install in Codex, run the scaffolder from your Drupal project with PHP 8.2+.
 
 ```sh
-php .agents/skills/drupal-sdc-skill/scripts/scaffold.php --help
+php .agents/skills/drupal-sdc/scripts/scaffold.php --help
 ```
 
-For a global install in Codex, use `~/.agents/skills/drupal-sdc-skill/scripts/scaffold.php` as the script path.
+For a global install in Codex, use `~/.agents/skills/drupal-sdc/scripts/scaffold.php` as the script path.
 
 Use `--with-unit-test` to include a PHPUnit test for the generated component's metadata and Twig.
 
