@@ -10,6 +10,7 @@ Open-source agent skills from VirtuoWorks. Each skill is a directory under `skil
 
 | Skill | What it does |
 | --- | --- |
+| [`agent-baseline`](skills/agent-baseline/SKILL.md) | Install always-on operating rules for Cursor, Claude Code, Codex, Antigravity, and other coding agents. |
 | [`drupal-sdc`](skills/drupal-sdc/SKILL.md) | Scaffold, migrate, and audit Drupal Single-Directory Components. |
 
 ## Install
@@ -31,6 +32,20 @@ Pass `--agent codex` to select Codex directly. Leave out `--skill` to choose fro
 ### Moving from `drupal-sdc-skill`
 
 This repository was named `drupal-sdc-skill` and held one skill of the same name. The skill is now called `drupal-sdc`. Remove the old skill from your agent's skills directory, install `drupal-sdc` with the command above, and call it as `$drupal-sdc`.
+
+## agent-baseline
+
+An agent skill that installs a shared baseline of operating rules in a project. The baseline is an `AGENTS.md` file and three rule sets: agent behavior, plan constraints, and version pinning. The skill writes each rule set in the format your agent loads on every session, so one source serves all of them.
+
+It covers Cursor, Claude Code, Codex, Antigravity, GitHub Copilot, Devin Desktop, Cline, and Gemini CLI. Any other agent receives the rules inside `AGENTS.md`.
+
+- `$agent-baseline Set up AGENTS.md and agent rules for this project. We use Cursor and Claude Code.`
+- `$agent-baseline Port our Cursor rules so that Codex and Antigravity follow them too.`
+- `$agent-baseline Update the baseline we installed earlier and keep our project learnings.`
+
+Read [SKILL.md](skills/agent-baseline/SKILL.md) for the entry point. The references cover [installing and updating](skills/agent-baseline/references/installing.md), [the file format of each agent](skills/agent-baseline/references/targets.md), and [customizing the rules](skills/agent-baseline/references/customizing.md).
+
+The skill never overwrites an existing instruction file. It merges, shows the diff, and keeps your project's own content.
 
 ## drupal-sdc
 
