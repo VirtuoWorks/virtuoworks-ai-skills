@@ -3,6 +3,9 @@
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          cacheDirectory=".phpunit.cache">
     <testsuites>
+        <testsuite name="agent-baseline">
+            <directory>tests/agent-baseline</directory>
+        </testsuite>
         <testsuite name="drupal-sdc">
             <directory>tests/drupal-sdc</directory>
             <file>tests/drupal-sdc/scaffold-help.phpt</file>
