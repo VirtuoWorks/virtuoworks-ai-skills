@@ -113,7 +113,7 @@ final class SkillStructureTest extends TestCase {
       foreach (self::TARGET_FIELDS as $field) {
         $this->assertStringContainsString('- **' . $field . ':**', $section, $name);
       }
-      $this->assertMatchesRegularExpression('/- \*\*Source:\*\* https:\/\/\S+\n/', $section, $name);
+      $this->assertMatchesRegularExpression('/- \*\*Source:\*\* <https:\/\/\S+>\n/', $section, $name);
       $this->assertMatchesRegularExpression('/- \*\*Checked:\*\* \d{4}-\d{2}-\d{2}\n/', $section, $name);
     }
     foreach (['Cursor', 'Claude Code', 'Codex', 'Antigravity', 'Any other agent'] as $required) {

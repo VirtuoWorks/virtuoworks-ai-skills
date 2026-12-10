@@ -27,7 +27,7 @@ An existing `AGENTS.md` does not identify an agent. Create an agent's rules dire
 - **Pointer:** none needed.
 - **Limits:** the documentation advises keeping each rule under 500 lines.
 - **Avoid:** `.cursorrules`. The current documentation no longer describes it. Leave an existing one alone and tell the user.
-- **Source:** https://cursor.com/docs/context/rules
+- **Source:** <https://cursor.com/docs/context/rules>
 - **Checked:** 2026-12-10
 
 ## Claude Code
@@ -39,7 +39,7 @@ An existing `AGENTS.md` does not identify an agent. Create an agent's rules dire
 - **Other activations:** a `paths` key with glob patterns loads the rule for matching files. On-demand and manual activation are not available for rules.
 - **Pointer:** a line that reads `@AGENTS.md` in `CLAUDE.md`. Create `CLAUDE.md` with that single line when the project has none. The import does not make the agent read `AGENTS.md` twice.
 - **Limits:** the documentation advises keeping each instruction file under 200 lines.
-- **Source:** https://code.claude.com/docs/en/memory
+- **Source:** <https://code.claude.com/docs/en/memory>
 - **Checked:** 2026-12-10
 
 ## Codex
@@ -51,7 +51,7 @@ An existing `AGENTS.md` does not identify an agent. Create an agent's rules dire
 - **Pointer:** none needed. When the project has an `AGENTS.override.md`, tell the user that it hides `AGENTS.md` in that directory.
 - **Limits:** 32 KiB for all instruction files combined, by default.
 - **Avoid:** `.codex/rules/`. That directory holds command-execution policy, not instructions.
-- **Source:** https://developers.openai.com/codex/guides/agents-md
+- **Source:** <https://developers.openai.com/codex/guides/agents-md>
 - **Checked:** 2026-12-10
 
 ## Antigravity
@@ -73,7 +73,7 @@ An existing `AGENTS.md` does not identify an agent. Create an agent's rules dire
 - **Pointer:** none needed.
 - **Limits:** 24,000 bytes per rule file. Always-on rules share a budget of 20,000 tokens, and the largest files are reduced to pointers beyond it.
 - **Avoid:** `.agent/rules/`, which is the legacy location. Leave existing files there alone and tell the user.
-- **Source:** https://antigravity.google/docs/rules-workflows
+- **Source:** <https://antigravity.google/docs/rules-workflows>
 - **Checked:** 2026-12-10
 
 ## GitHub Copilot
@@ -94,7 +94,7 @@ An existing `AGENTS.md` does not identify an agent. Create an agent's rules dire
 - **Other activations:** `applyTo` with narrower glob patterns.
 - **Pointer:** none needed for the surfaces that read `AGENTS.md`.
 - **Limits:** the documentation advises about 1,000 lines at most per file.
-- **Source:** https://docs.github.com/en/copilot/reference/custom-instructions-support
+- **Source:** <https://docs.github.com/en/copilot/reference/custom-instructions-support>
 - **Checked:** 2026-12-10
 
 ## Devin Desktop
@@ -118,7 +118,7 @@ Devin Desktop was formerly named Windsurf.
 - **Pointer:** none needed.
 - **Limits:** none documented.
 - **Avoid:** `.windsurf/rules/` and `.windsurfrules`, which are legacy locations. Leave existing files there alone and tell the user.
-- **Source:** https://docs.devin.ai/desktop/cascade/memories
+- **Source:** <https://docs.devin.ai/desktop/cascade/memories>
 - **Checked:** 2026-12-10
 
 ## Cline
@@ -130,7 +130,7 @@ Devin Desktop was formerly named Windsurf.
 - **Other activations:** a `paths` key with an array of glob patterns loads the rule for matching files.
 - **Pointer:** none needed.
 - **Limits:** none documented.
-- **Source:** https://docs.cline.bot/features/cline-rules
+- **Source:** <https://docs.cline.bot/features/cline-rules>
 - **Checked:** 2026-12-10
 
 ## Gemini CLI
@@ -141,7 +141,7 @@ Devin Desktop was formerly named Windsurf.
 - **Always-on wrapper:** marked sections in `AGENTS.md`.
 - **Pointer:** a line that reads `@./AGENTS.md` in `GEMINI.md`. Create `GEMINI.md` with that single line when the project has none.
 - **Limits:** none documented.
-- **Source:** https://geminicli.com/docs/cli/gemini-md/
+- **Source:** <https://geminicli.com/docs/cli/gemini-md/>
 - **Checked:** 2026-12-10
 
 ## Any other agent
@@ -154,7 +154,7 @@ Use this fallback for an agent without a section above. Its format is unverified
 - **Always-on wrapper:** marked sections in `AGENTS.md`.
 - **Pointer:** when the agent does not read `AGENTS.md`, add one line to the agent's own instruction file that tells it to read `AGENTS.md` before every task. Use the agent's import syntax when its documentation gives one.
 - **Limits:** unknown. Tell the user that the format was not verified.
-- **Source:** https://agents.md/
+- **Source:** <https://agents.md/>
 - **Checked:** 2026-12-10
 
 ## Loading rules once

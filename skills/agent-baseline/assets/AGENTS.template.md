@@ -114,12 +114,14 @@ For every task:
 ## 8. When to ask, when to proceed
 
 **Ask before proceeding when:**
+
 - The request has two plausible interpretations and the choice materially affects the output.
 - The change touches something you've been told is load-bearing, versioned, or has a migration path.
 - You need a credential, a secret, or a production resource you don't have access to.
 - The user's stated goal and the literal request appear to conflict.
 
 **Proceed without asking when:**
+
 - The task is trivial and reversible (typo, rename a local variable, add a log line).
 - The ambiguity can be resolved by reading the code or running a command.
 - The user has already answered the question once in this session.
@@ -160,12 +162,14 @@ You MUST obey the rule files installed for the agent you are running in. If one 
 **Fill this in per project. Keep it specific. Delete sections that don't apply.**
 
 ### Stack
+
 - Language and version: `TODO`
 - Framework(s): `TODO`
 - Package manager: `TODO`
 - Runtime / deployment target: `TODO`
 
 ### Commands
+
 - Install: `TODO`
 - Build: `TODO`
 - Test (all): `TODO`
@@ -177,17 +181,20 @@ You MUST obey the rule files installed for the agent you are running in. If one 
 Prefer single-file or single-test runs during iteration. Full suites are for the final verification pass.
 
 ### Layout
+
 - Source lives in: `TODO`
 - Tests live in: `TODO`
 - Do not modify: `TODO` (generated code, vendored deps, legacy areas)
 
 ### Conventions specific to this repo
+
 - Naming: `TODO`
 - Import style: `TODO`
 - Error handling pattern: `TODO`
 - Testing pattern and framework: `TODO`
 
 ### Forbidden
+
 - `TODO`: things that look reasonable but will break this project.
 
 ---
