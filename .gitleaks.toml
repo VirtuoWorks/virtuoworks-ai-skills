@@ -1,0 +1,7 @@
+# Secret scanning rules for the pre-commit hook and CI.
+# Add an allowlist entry only for a confirmed false positive, with a comment
+# that says why it is safe.
+title = "VirtuoWorks AI skills"
+
+[extend]
+useDefault = true
