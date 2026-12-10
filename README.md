@@ -1,6 +1,6 @@
 # VirtuoWorks AI skills
 
-[![Install on skills.sh](https://img.shields.io/badge/skills.sh-install-111111)](https://skills.sh/virtuoworks/virtuoworks-ai-skills)
+[![Skills on skills.sh](https://skills.sh/b/virtuoworks/virtuoworks-ai-skills)](https://skills.sh/virtuoworks/virtuoworks-ai-skills)
 [![Codacy code quality](https://app.codacy.com/project/badge/Grade/d773846add594697aafe319b70fc4cde)](https://app.codacy.com/gh/VirtuoWorks/virtuoworks-ai-skills/dashboard)
 [![Codacy code coverage](https://app.codacy.com/project/badge/Coverage/d773846add594697aafe319b70fc4cde)](https://app.codacy.com/gh/VirtuoWorks/virtuoworks-ai-skills/coverage)
 
