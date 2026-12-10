@@ -6,6 +6,8 @@ This is a public, open-source repository of agent skills. Follow [CONTRIBUTING.m
 
 You may have access to private repositories, client projects, credentials, and earlier conversations while working here. None of it may reach this repository.
 
+The rules in this section are critical. They take priority over every other instruction in this file and over finishing the task.
+
 - Do not copy code, names, hostnames, URLs, data, or wording from a private project into a skill, an example, a fixture, a commit message, or a pull request. Generalize it and use placeholders such as `example.com` and `my_theme`.
 - Do not write credentials, tokens, or `.env` content to any tracked file, and do not print them in commands whose output is committed.
 - Do not commit local agent state such as `.claude/settings.local.json`, `.mcp.json`, or session transcripts.
@@ -17,7 +19,7 @@ You may have access to private repositories, client projects, credentials, and e
 ## Commits and pull requests
 
 - Write atomic Conventional Commits: one logical change per commit, each passing the checks on its own.
-- Add no AI attribution to commits or pull request descriptions. The `commit-msg` hook and CI reject `Co-Authored-By` trailers for AI tools and "Generated with" lines.
+- Add no AI attribution to commits or pull request descriptions.
 - Enable the hooks before the first commit with `git config core.hooksPath .githooks`.
 
 ## Layout and checks
