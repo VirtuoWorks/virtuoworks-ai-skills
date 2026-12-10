@@ -1,6 +1,8 @@
 ---
 name: drupal-sdc
 description: Scaffold, migrate, and audit Drupal Single-Directory Components (SDCs). Use for new components, typed props and slots, legacy Twig migrations, duplicate detection, and component asset or compatibility reviews.
+metadata:
+  author: VirtuoWorks
 ---
 
 # Drupal Single-Directory Components
