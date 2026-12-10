@@ -1,0 +1,44 @@
+#!/bin/sh
+# Rejects commit messages that are not Conventional Commits or that carry AI
+# attribution. Enable with: git config core.hooksPath .githooks
+set -eu
+
+msg_file=${1:?usage: commit-msg <message-file>}
+
+# Drop the verbose-commit diff and comment lines before checking.
+message=$(sed '/^# -\{24\} >8 -\{24\}$/,$d' "$msg_file" | grep -v '^#' || true)
+subject=$(printf '%s\n' "$message" | sed -n '/[^[:space:]]/{p;q;}')
+
+fail() {
+  printf 'commit-msg: %s\n' "$1" >&2
+  printf 'See CONTRIBUTING.md for the commit rules.\n' >&2
+  exit 1
+}
+
+if [ -z "$subject" ]; then
+  fail 'the commit message is empty.'
+fi
+
+ai_tools='claude code|claude (opus|sonnet|haiku|fable|mythos|[0-9])|anthropic|copilot|chatgpt|openai|codex|cursor|gemini|devin|aider|windsurf'
+
+if printf '%s\n' "$message" | grep -Eiq "^[[:space:]]*co-authored-by:.*($ai_tools)"; then
+  fail 'remove the AI co-author trailer; commits carry no AI attribution.'
+fi
+
+if printf '%s\n' "$message" | grep -Eiq "generated (with|by).*($ai_tools|claude)"; then
+  fail 'remove the "generated with" line; commits carry no AI attribution.'
+fi
+
+case $subject in
+  'Merge '* | 'Revert "'* | 'fixup! '* | 'squash! '* | 'amend! '*) exit 0 ;;
+esac
+
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+
+if ! printf '%s\n' "$subject" | grep -Eq "^($types)(\([a-z0-9-]+\))?!?: [^[:space:]].*$"; then
+  fail "the subject must be a Conventional Commit, such as \"fix: preserve cache metadata\". Allowed types: $(printf '%s' "$types" | sed 's/|/, /g')."
+fi
+
+if [ "${#subject}" -gt 72 ]; then
+  fail "the subject is ${#subject} characters long; keep it to 72 or fewer."
+fi
