@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent baseline"
+  short_description: "Install always-on agent rules for any coding agent"
