@@ -1,6 +1,6 @@
 {
-    "name": "virtuoworks/drupal-sdc-skill",
-    "description": "Development tools for the Drupal SDC skill",
+    "name": "virtuoworks/ai-skills",
+    "description": "Development tools for the VirtuoWorks AI skills",
     "license": "MIT",
     "require": {
         "php": "^8.2"

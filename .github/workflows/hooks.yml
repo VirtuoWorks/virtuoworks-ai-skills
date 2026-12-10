@@ -1,0 +1,38 @@
+name: Commit rules
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Test the commit-msg hook
+        run: sh tests/hooks/commit-msg-test.sh
+
+      - name: Check commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            commits=$(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA")
+          else
+            commits=$(git rev-list --no-merges -1 HEAD)
+          fi
+          status=0
+          for commit in $commits; do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message"
+            if ! sh .githooks/commit-msg "$RUNNER_TEMP/message"; then
+              echo "::error::Commit $commit breaks the commit rules."
+              status=1
+            fi
+          done
+          exit "$status"

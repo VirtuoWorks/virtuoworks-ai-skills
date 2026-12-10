@@ -4,7 +4,7 @@ The PHP entry point prints concise usage and accepts help without a declaration.
 --help
 --FILE--
 <?php
-require __DIR__ . '/../scripts/scaffold.php';
+require __DIR__ . '/../../skills/drupal-sdc/scripts/scaffold.php';
 --EXPECTF--
 Usage: php scaffold.php [--dry-run] [--with-unit-test] <provider-dir> <provider:component> [<spec.json>|-]
 

@@ -1,2 +1,27 @@
 /.phpunit.cache/
 /vendor/
+
+# Secrets and credentials: never commit these. See SECURITY.md.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+auth.json
+.npmrc
+.netrc
+
+# Local agent and editor state, which can hold tokens and private context.
+.claude/settings.local.json
+.mcp.json
+.idea/
+.vscode/
+.DS_Store

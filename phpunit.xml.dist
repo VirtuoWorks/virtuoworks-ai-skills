@@ -3,14 +3,14 @@
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          cacheDirectory=".phpunit.cache">
     <testsuites>
-        <testsuite name="Drupal SDC scaffolder">
-            <directory>tests</directory>
-            <file>tests/scaffold-help.phpt</file>
+        <testsuite name="drupal-sdc">
+            <directory>tests/drupal-sdc</directory>
+            <file>tests/drupal-sdc/scaffold-help.phpt</file>
         </testsuite>
     </testsuites>
     <source>
         <include>
-            <directory>scripts</directory>
+            <directory>skills</directory>
         </include>
     </source>
     <coverage disableCodeCoverageIgnore="true"/>

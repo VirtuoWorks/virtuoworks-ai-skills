@@ -7,7 +7,7 @@ use DrupalSdcSkill\ScaffoldCommand;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../FilesystemFaults.php';
-require_once __DIR__ . '/../../scripts/ScaffoldCommand.php';
+require_once __DIR__ . '/../../../skills/drupal-sdc/scripts/ScaffoldCommand.php';
 
 /**
  * Provides a temporary Drupal provider and in-process CLI runner.

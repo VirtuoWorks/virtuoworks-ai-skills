@@ -6,7 +6,7 @@ use DrupalSdcSkill\ComponentSpec;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/../scripts/ComponentSpec.php';
+require_once __DIR__ . '/../../skills/drupal-sdc/scripts/ComponentSpec.php';
 
 /**
  * Checks rejected component declarations and their diagnostics.
