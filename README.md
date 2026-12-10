@@ -1,14 +1,20 @@
-# Drupal SDC skill
+# VirtuoWorks AI skills
 
-[![Install on skills.sh](https://img.shields.io/badge/skills.sh-install-111111)](https://skills.sh/virtuoworks/drupal-sdc-skill/drupal-sdc-skill)
-[![Codacy code quality](https://app.codacy.com/project/badge/Grade/d773846add594697aafe319b70fc4cde)](https://app.codacy.com/gh/VirtuoWorks/drupal-sdc-skill/dashboard)
-[![Codacy code coverage](https://app.codacy.com/project/badge/Coverage/d773846add594697aafe319b70fc4cde)](https://app.codacy.com/gh/VirtuoWorks/drupal-sdc-skill/coverage)
+[![Install on skills.sh](https://img.shields.io/badge/skills.sh-install-111111)](https://skills.sh/virtuoworks/virtuoworks-ai-skills)
+[![Codacy code quality](https://app.codacy.com/project/badge/Grade/d773846add594697aafe319b70fc4cde)](https://app.codacy.com/gh/VirtuoWorks/virtuoworks-ai-skills/dashboard)
+[![Codacy code coverage](https://app.codacy.com/project/badge/Coverage/d773846add594697aafe319b70fc4cde)](https://app.codacy.com/gh/VirtuoWorks/virtuoworks-ai-skills/coverage)
 
-An agent skill for building and reviewing Drupal Single-Directory Components. Its PHP scaffolder generates typed component starters for Drupal 10.3+. The skill also covers legacy theme migration, duplicate detection, and Drupal version differences.
+Open-source agent skills from VirtuoWorks. Each skill is a directory under `skills/` that you install on its own.
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| [`drupal-sdc`](skills/drupal-sdc/SKILL.md) | Scaffold, migrate, and audit Drupal Single-Directory Components. |
 
 ## Install
 
-With Node.js 22.20 or later, run the following from your Drupal project root and select your agent when prompted.
+With Node.js 22.20 or later, run the following from your project root and select your agent when prompted. Replace `drupal-sdc` with the skill you want.
 
 ```sh
 npx skills add VirtuoWorks/virtuoworks-ai-skills --skill drupal-sdc
@@ -20,9 +26,15 @@ Add `-g` to make the skill available across your projects.
 npx skills add VirtuoWorks/virtuoworks-ai-skills --skill drupal-sdc -g
 ```
 
-Pass `--agent codex` to select Codex directly. See the [skill on skills.sh](https://skills.sh/virtuoworks/drupal-sdc-skill/drupal-sdc-skill) for its listing and install command.
+Pass `--agent codex` to select Codex directly. Leave out `--skill` to choose from the list of skills.
 
-## Use
+### Moving from `drupal-sdc-skill`
+
+This repository was named `drupal-sdc-skill` and held one skill of the same name. The skill is now called `drupal-sdc`. Remove the old skill from your agent's skills directory, install `drupal-sdc` with the command above, and call it as `$drupal-sdc`.
+
+## drupal-sdc
+
+An agent skill for building and reviewing Drupal Single-Directory Components. Its PHP scaffolder generates typed component starters for Drupal 10.3+. The skill also covers legacy theme migration, duplicate detection, and Drupal version differences.
 
 - `$drupal-sdc Scaffold a teaser card in my theme for Drupal 10.3 using our Sass build.`
 - `$drupal-sdc Migrate the article teaser to an SDC and preserve field rendering, caching, and behavior.`
@@ -42,20 +54,9 @@ Use `--with-unit-test` to include a PHPUnit test for the generated component's m
 
 ## Contribute
 
-Keep `SKILL.md` focused on deciding what to do and which reference to read. Put detailed steps and examples in the relevant reference. Cite Drupal documentation or core source for version-sensitive guidance. When changing an example, test it against the oldest Drupal version it claims to support when that runtime is available. Describe the checks and any version limits in the pull request.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to add or change a skill. It covers the repository layout, the Git hooks, the commit rules, and the 100% coverage requirement. [AGENTS.md](AGENTS.md) gives the same rules to AI agents.
 
-Run Composer with PHP 8.4.1 or later from the skill checkout to install the development dependencies. The coverage command requires Xdebug and fails below 100% executable PHP line coverage across the scaffolder.
-
-```sh
-composer install
-composer phpcs
-composer test
-composer test:coverage
-```
-
-Run `composer phpcbf` to fix Drupal coding standards violations automatically, then rerun `composer phpcs` to check for remaining violations.
-
-Use focused [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). For example, use `fix: preserve cache metadata in migration example` for a correction to the skill's behavior.
+This repository is public. Never commit secrets, client names, internal hostnames, or real project data. [SECURITY.md](SECURITY.md) lists what to keep out, how to report a vulnerability, and what to do if a secret was committed.
 
 ## License
 
