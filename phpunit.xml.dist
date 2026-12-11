@@ -6,6 +6,10 @@
         <testsuite name="agent-baseline">
             <directory>tests/agent-baseline</directory>
         </testsuite>
+        <testsuite name="ux-writing">
+            <directory>tests/ux-writing</directory>
+            <file>tests/ux-writing/copy-check-help.phpt</file>
+        </testsuite>
         <testsuite name="drupal-sdc">
             <directory>tests/drupal-sdc</directory>
             <file>tests/drupal-sdc/scaffold-help.phpt</file>

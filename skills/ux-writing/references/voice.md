@@ -1,0 +1,66 @@
+# Voice
+
+Interface copy has one job: help a person do something. Write the sentence a helpful person would say at that moment, then cut what the person does not need.
+
+## Registers
+
+Pick one register per product and keep it everywhere, including errors and e-mails.
+
+| | Casual | Professional |
+| --- | --- | --- |
+| Suits | Games, consumer apps, hobbies, communities | Business tools, finance, health, administration, B2B |
+| Address in French | tu | vous |
+| Contractions in English | Yes: you’re, can’t, we’ll | Sparingly: plain forms read more formal |
+| Warmth | Playful, encouraging, light jokes in safe places | Calm, courteous, precise |
+| Humor | In success messages, empty states, and onboarding. Never in errors that cost the person something | None |
+| Exclamation marks | One, for a real celebration | Rarely |
+
+Both registers use complete sentences with a verb. Labels are the exception: buttons, field labels, column headers, tabs, menu items, and status names stay short noun or verb phrases. A title or heading can be a short phrase or a sentence. It never ends with a full stop and is never a slogan.
+
+Casual does not mean sloppy. A casual string still has correct grammar, spelling, and typography.
+
+## Remove AI cadence
+
+Machine-written copy has a recognizable rhythm. Rewrite every one of these shapes as an ordinary sentence.
+
+| Pattern | Instead of | Write |
+| --- | --- | --- |
+| Slogan or aphorism | Your files. Your rules. | You decide who can open your files. |
+| "No X, no Y" fragments | No setup, no waiting. | You can start right away. There’s nothing to install. |
+| Triad for effect | Fast. Simple. Secure. | Uploads finish in seconds, and only the people you invite can see them. |
+| Colon as a drumroll | One thing left: your password. | Choose a password to finish. |
+| Trailing complement after a comma | Back up your photos, automatically. | Your photos are backed up automatically every night. |
+| Deadpan one-word outcome | Done. | Your profile is up to date. |
+| Software that thinks or decides | The app decided to pause syncing. | Syncing is paused because your storage is full. |
+| Passive that hides the actor | The file could not be uploaded. | We couldn’t upload the file because it’s over 20 MB. |
+| "Not just X, it’s Y" | It’s not just a calendar, it’s your week. | See your meetings and tasks for the week in one place. |
+| Hype and filler | Seamlessly unleash your productivity. | See all your tasks for the week on one screen. |
+| Dash used as a pause | Your trial ends soon — upgrade now. | Your trial ends on 12 March. Upgrade to keep your projects. |
+
+A short sentence is fine. A string of clipped fragments is not. Read the copy aloud: if it sounds like a trailer voice-over, rewrite it.
+
+## Say it to the person
+
+- Address the reader as "you" (tu or vous in French). Use "we" for the company only when it helps, such as an apology or a promise you can keep.
+- Lead with what matters to the person, then the detail.
+- Use active verbs and name the actor.
+- Prefer positive instructions: say what to do rather than what not to do.
+- One idea per sentence. Two short sentences beat one long one.
+
+## Remove model leakage
+
+The interface must use the words the person uses, never the words of the code or the database.
+
+- Replace internal entity names with what the person sees. A "player record" is the person’s profile. A "session token" is their sign-in.
+- Never show IDs, UUIDs, error codes, stack traces, or framework names. Show a readable label, and keep the code for support only when the person may need to quote it.
+- Avoid developer verbs such as fetch, sync, instantiate, or payload, unless the audience is developers.
+- Name one concept with one term everywhere. Keep a glossary when several strings share a term.
+
+## Facts and claims
+
+- Never invent a feature, a number, a testimonial, a guarantee, or a deadline.
+- Keep every fact in a rewrite: amounts, limits, dates, conditions, legal and privacy statements, and safety warnings.
+- State the tax basis next to a price, such as "excl. VAT" or "HT".
+- Keep units consistent and unambiguous.
+- Spell out an abbreviation unless the audience uses it every day.
+- Label sample data as an example when it could be mistaken for real data.
