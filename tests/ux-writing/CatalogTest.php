@@ -61,7 +61,7 @@ final class CatalogTest extends TestCase {
    * Checks PO translations, plurals, contexts, and continuation lines.
    */
   public function testPoEntriesAndFix(): void {
-    $po = <<<'PO'
+    $catalogue = <<<'PO'
 # Translator comment
 msgid ""
 msgstr ""
@@ -83,7 +83,7 @@ msgstr[1] "%d fichiers"
 #~ msgid "Old"
 #~ msgstr "Ancien..."
 PO;
-    $catalog = new PoCatalog($po, FALSE);
+    $catalog = new PoCatalog($catalogue, FALSE);
 
     self::assertSame('fr', $catalog->language());
     self::assertSame(
@@ -94,7 +94,7 @@ PO;
     $expected = str_replace(
       ['Ouvrir...', 'fichier...', "\n\"...\""],
       ['Ouvrir\"…\"', 'fichier\"…\"', "\n\"\\\"…\\\"\""],
-      $po,
+      $catalogue,
     );
     self::assertSame($expected, $contents);
     self::assertSame(3, $changed);

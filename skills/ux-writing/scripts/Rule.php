@@ -12,7 +12,7 @@ final class Rule {
   /**
    * Creates a rule.
    *
-   * @param string $id
+   * @param string $name
    *   The rule identifier shown in reports.
    * @param string $message
    *   The explanation shown with each finding.
@@ -22,7 +22,7 @@ final class Rule {
    *   A function that returns the masked text with the fault corrected.
    */
   public function __construct(
-    public readonly string $id,
+    public readonly string $name,
     public readonly string $message,
     public readonly string $pattern,
     public readonly ?\Closure $fix = NULL,

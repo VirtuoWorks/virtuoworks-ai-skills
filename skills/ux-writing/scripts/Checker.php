@@ -71,7 +71,7 @@ final class Checker {
     $findings = [];
     foreach ($this->rules[$language] as $rule) {
       if ($rule->matches($masked)) {
-        $findings[] = ['rule' => $rule->id, 'message' => $rule->message, 'fixable' => $rule->fixes($masked)];
+        $findings[] = ['rule' => $rule->name, 'message' => $rule->message, 'fixable' => $rule->fixes($masked)];
       }
     }
     foreach ($this->phrases->find($masked, $language) as $message) {

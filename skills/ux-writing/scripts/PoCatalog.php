@@ -100,14 +100,14 @@ final class PoCatalog implements CatalogInterface {
         }
         $field = $match[1];
         $current[$field] = ['value' => stripcslashes($match[2]), 'lines' => [$index]];
+        continue;
       }
-      elseif ($field !== NULL && preg_match('/^"(.*)"\s*$/', $line, $match) === 1) {
+      if ($field !== NULL && preg_match('/^"(.*)"\s*$/', $line, $match) === 1) {
         $current[$field]['value'] .= stripcslashes($match[1]);
         $current[$field]['lines'][] = $index;
+        continue;
       }
-      else {
-        $field = NULL;
-      }
+      $field = NULL;
     }
     $entries[] = $current;
     return array_filter($entries, static fn (array $entry): bool => isset($entry['msgid']));
@@ -117,8 +117,8 @@ final class PoCatalog implements CatalogInterface {
    * Records the checked fields of one entry, or reads the header.
    */
   private function add(array $entry, bool $template): void {
-    $id = $entry['msgid']['value'];
-    if ($id === '' && !isset($entry['msgctxt'])) {
+    $messageId = $entry['msgid']['value'];
+    if ($messageId === '' && !isset($entry['msgctxt'])) {
       preg_match('/^Language:\s*([a-zA-Z]{2})/m', $entry['msgstr']['value'] ?? '', $match);
       $this->language = strtolower($match[1] ?? '');
       return;
@@ -127,7 +127,7 @@ final class PoCatalog implements CatalogInterface {
       $checked = $template ? str_starts_with($name, 'msgid') : str_starts_with($name, 'msgstr');
       if ($checked && $field['value'] !== '') {
         $suffix = preg_match('/\[\d+\]$/', $name, $index) === 1 ? $index[0] : '';
-        $this->fields[] = ['key' => $id . $suffix, 'text' => $field['value'], 'lines' => $field['lines']];
+        $this->fields[] = ['key' => $messageId . $suffix, 'text' => $field['value'], 'lines' => $field['lines']];
       }
     }
   }
