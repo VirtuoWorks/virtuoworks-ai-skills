@@ -16,18 +16,18 @@ Open-source agent skills from VirtuoWorks. Each skill is installed in its own di
 
 ## Use a skill in your agent
 
-Install a skill from your project root with Node.js 22.20 or later. Replace `ux-writing` with the skill you want, and leave out `--skill` to pick from the list.
+Install a skill from your project root with Node.js 22.20 or later. Replace `ux-writing` with the skill you want. Leave out `--skill` to pick from the list.
 
 | Agent | Install | Installed in | Use the skill |
 | --- | --- | --- | --- |
 | Claude Code | `npx skills add VirtuoWorks/virtuoworks-ai-skills --skill ux-writing --agent claude-code` | `.claude/skills/`, or `~/.claude/skills/` with `-g` | Claude loads it when your request matches its description. Type `/ux-writing` and your request to use the skill. Run `/reload-skills` if it does not appear. |
-| Codex | `npx skills add VirtuoWorks/virtuoworks-ai-skills --skill ux-writing --agent codex` | `.agents/skills/`, or `~/.agents/skills/` with `-g` | Codex loads it when your request matches its description. Type `$ux-writing` and your request, or pick it from `/skills`, to use the skill. Restart Codex if it does not appear. |
+| Codex | `npx skills add VirtuoWorks/virtuoworks-ai-skills --skill ux-writing --agent codex` | `.agents/skills/`, or `~/.agents/skills/` with `-g` | Codex loads it when your request matches its description. Type `$ux-writing` and your request to use the skill, or pick it from `/skills`. Restart Codex if it does not appear. |
 | Cursor | `npx skills add VirtuoWorks/virtuoworks-ai-skills --skill ux-writing --agent cursor` | `.agents/skills/`, or `~/.cursor/skills/` with `-g` | Cursor loads it when your request matches its description. Type `/` in the agent chat and choose the skill to use it. |
-| Other agents | `npx skills add VirtuoWorks/virtuoworks-ai-skills --skill ux-writing`, then choose your agent when prompted | The skills directory of the agent you choose | Describe the task in your own words. Agents that support skills load the one that matches. Check your agent’s documentation to use a skill directly. |
+| Other agents | `npx skills add VirtuoWorks/virtuoworks-ai-skills --skill ux-writing`, then choose your agent when prompted | The skills directory of the agent you choose | Describe the task in your own words. Agents that support skills load the one that matches. Your agent’s documentation explains how to use a skill directly. |
 
 Add `-g` to install a skill for all your projects instead of the current one. Add `-y` to skip the confirmation prompts. The [`skills` CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) lists every supported agent and its directories.
 
-Scripts inside a skill run from the directory where it was installed. The examples in each skill’s README use the Codex project path, `.agents/skills/`.
+Run a skill’s scripts from the directory where the skill is installed. The commands in each skill’s README use the Codex project path, `.agents/skills/`. Replace it with your agent’s skills directory.
 
 ## About each skill
 

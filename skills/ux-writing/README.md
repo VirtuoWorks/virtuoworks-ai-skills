@@ -26,19 +26,19 @@ Name the command at the start of your request:
 - `fix the French checkout errors. The app uses vous.`
 - `write the empty state for saved searches, casual tone, English and French.`
 
-Before it writes anything, the agent settles four points: the language, the register (casual uses “tu” and professional uses “vous” in French), the audience, and the component. A project style guide wins over the skill when they disagree.
+The agent settles four points before it writes anything: the language, the register, the audience, and the component. In French, casual copy uses “tu” and professional copy uses “vous”. A project style guide wins over the skill when they disagree.
 
 ## Copy checker
 
 The checker finds mechanical faults: French spacing, straight quotes, three dots instead of an ellipsis, dashes used as pauses, text in capitals, mixed “tu” and “vous”, instructions that put the purpose before the action, and known filler phrases and calques. It reads JSON locale files, PO and POT catalogues, and text files with one string per line.
 
-It needs PHP 8.2 or later and nothing else. Its `--fix` option corrects typography only. Tone and clarity are left to the agent.
+It needs PHP 8.2 or later and nothing else. Its `--fix` option corrects typography only. The agent handles tone and clarity.
 
 ```sh
 php .agents/skills/ux-writing/scripts/copy-check.php --help
 ```
 
-This is the Codex project path. Adjust it to where your agent installed the skill.
+This command uses the Codex project path. Replace `.agents/skills/` with your agent’s skills directory.
 
 ## Contents
 

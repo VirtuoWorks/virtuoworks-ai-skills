@@ -2,7 +2,7 @@
 
 Install a shared set of operating rules that every coding agent in a project loads on each session. The baseline is an `AGENTS.md` file and three rule sets: agent behavior, plan constraints, and version pinning.
 
-The skill writes each rule set in the file and format that each agent loads, so one source serves them all. It covers Cursor, Claude Code, Codex, Antigravity, GitHub Copilot, Devin Desktop, Cline, and Gemini CLI. Any other agent receives the rules inside `AGENTS.md`.
+The skill writes the same rules into the file and format that every agent loads. It covers Cursor, Claude Code, Codex, Antigravity, GitHub Copilot, Devin Desktop, Cline, and Gemini CLI. Any other agent reads the rules from `AGENTS.md`.
 
 ## Install
 

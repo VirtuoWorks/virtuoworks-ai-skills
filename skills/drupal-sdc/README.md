@@ -24,7 +24,7 @@ The scaffolder generates the component metadata, Twig template, and asset files 
 php .agents/skills/drupal-sdc/scripts/scaffold.php --help
 ```
 
-This is the Codex project path. Adjust it to where your agent installed the skill. For a global install in Codex, use `~/.agents/skills/drupal-sdc/scripts/scaffold.php`.
+This command uses the Codex project path. Replace `.agents/skills/` with your agent’s skills directory. For a global install in Codex, use `~/.agents/skills/drupal-sdc/scripts/scaffold.php`.
 
 ## Contents
 

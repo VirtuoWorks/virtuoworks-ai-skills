@@ -25,10 +25,10 @@ The rules in this section are critical. They take priority over every other inst
 ## Layout and checks
 
 - `skills/<name>/` holds one skill. Its frontmatter `name` matches the directory name.
-- `tests/<name>/` holds the skill’s tests, which stay out of the installed skill.
+- `tests/<name>/` holds the skill’s tests. They are not installed with the skill.
 - The repository root holds the tooling shared by every skill.
 
-Every skill’s executable code requires 100% line coverage from unit and end-to-end tests. Coverage-ignore annotations are disabled. Run these before proposing a change, and report any check you could not run.
+Every skill’s executable code requires 100% line coverage from unit and end-to-end tests. Coverage-ignore annotations are disabled. Run these before proposing a change. Report any check you could not run.
 
 ```sh
 composer phpcs
