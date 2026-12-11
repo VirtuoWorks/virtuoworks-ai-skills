@@ -14,7 +14,7 @@ The rules in this section are critical. They take priority over every other inst
 - Read the full staged diff before every commit.
 - If the `pre-commit` hook reports a secret, stop and tell the user.
 - Do not bypass the hooks with `--no-verify`.
-- Do not add a gitleaks allowlist entry without the user's approval.
+- Do not add a gitleaks allowlist entry without the user’s approval.
 
 ## Commits and pull requests
 
@@ -25,10 +25,10 @@ The rules in this section are critical. They take priority over every other inst
 ## Layout and checks
 
 - `skills/<name>/` holds one skill. Its frontmatter `name` matches the directory name.
-- `tests/<name>/` holds the skill's tests, which stay out of the installed skill.
+- `tests/<name>/` holds the skill’s tests, which stay out of the installed skill.
 - The repository root holds the tooling shared by every skill.
 
-Every skill's executable code requires 100% line coverage from unit and end-to-end tests. Coverage-ignore annotations are disabled. Run these before proposing a change, and report any check you could not run.
+Every skill’s executable code requires 100% line coverage from unit and end-to-end tests. Coverage-ignore annotations are disabled. Run these before proposing a change, and report any check you could not run.
 
 ```sh
 composer phpcs

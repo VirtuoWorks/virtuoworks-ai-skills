@@ -22,7 +22,7 @@ Use placeholders such as `example.com`, `my_theme`, and `teaser-card`. Generaliz
 Three guards back this up, and none of them replaces reading your own diff:
 
 - The `pre-commit` hook scans staged changes with [gitleaks](https://github.com/gitleaks/gitleaks). Enable the hooks as described in [CONTRIBUTING.md](CONTRIBUTING.md#set-up).
-- The "Secret scan" workflow checks the full history in CI.
+- The “Secret scan” workflow checks the full history in CI.
 - GitHub push protection rejects pushes that contain known token formats.
 
 Scanners find token formats. They do not recognize a client name or an internal hostname.
