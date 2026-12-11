@@ -15,14 +15,14 @@ Write interface copy that sounds like a person who knows the product and respect
 | `audit` | Review existing strings and report what is wrong, with a proposed rewrite. | Never |
 | `fix` | Rewrite existing strings, apply typography fixes, and report what changed. | Yes |
 
-Typical requests read like `$ux-writing audit src/locales`, `$ux-writing fix the checkout errors`, or `$ux-writing write the empty state for saved searches`.
+Typical requests read like “audit src/locales”, “fix the checkout errors”, or “write the empty state for saved searches”.
 
 ## Set the frame first
 
-Settle these four points before writing a word. Read them from the brief, the existing copy, or the project's own style guide. Ask the user when a point cannot be inferred.
+Settle these four points before writing a word. Read them from the brief, the existing copy, or the project’s own style guide. Ask the user when a point cannot be inferred.
 
 1. **Language and locale.** English, French (France), or both. Treat each language as its own text, never as a translation of the other.
-2. **Register.** Casual or professional. In French, casual means "tu" and professional means "vous". Never mix them in one product.
+2. **Register.** Casual or professional. In French, casual means “tu” and professional means “vous”. Never mix them in one product.
 3. **Audience.** Who reads the screen, what they know, and what state they are in.
 4. **Surface.** The component the string lives in: a button, an error, an empty state, an e-mail. Each one follows its own pattern.
 
