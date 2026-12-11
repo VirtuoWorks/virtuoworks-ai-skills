@@ -29,10 +29,6 @@ Add `-g` to install a skill for all your projects instead of the current one. Ad
 
 Scripts inside a skill run from the directory where it was installed. The examples in each skill’s README use the Codex project path, `.agents/skills/`.
 
-### Moving from `drupal-sdc-skill`
-
-This repository used to be named `drupal-sdc-skill` and held a single skill of the same name. That skill is now called `drupal-sdc`. Remove the old skill from your agent’s skills directory, then install `drupal-sdc` with the command above.
-
 ## About each skill
 
 Each skill has its own README with examples, requirements, and the list of its files.
