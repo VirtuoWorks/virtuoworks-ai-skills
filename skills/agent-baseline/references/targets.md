@@ -1,10 +1,10 @@
 # Targets
 
-Each section describes one agent: how to detect it, whether it reads `AGENTS.md`, where its rule files go, and how a rule is marked as always applied. Every fact was checked against the agent's official documentation on the date shown. Agents change these conventions often. When a project's agent behaves differently, read the source page again and follow it.
+Each section describes one agent: how to detect it, whether it reads `AGENTS.md`, where its rule files go, and how a rule is marked as always applied. Every fact was checked against the agent’s official documentation on the date shown. Agents change these conventions often. When a project’s agent behaves differently, read the source page again and follow it.
 
-In the wrappers below, `<description>` is the `description` value from the asset's frontmatter. `<rule body>` is the asset from its first heading to its end, without the frontmatter and the blank line after it.
+In the wrappers below, `<description>` is the `description` value from the asset’s frontmatter. `<rule body>` is the asset from its first heading to its end, without the frontmatter and the blank line after it.
 
-An existing `AGENTS.md` does not identify an agent. Create an agent's rules directory when it does not exist yet.
+An existing `AGENTS.md` does not identify an agent. Create an agent’s rules directory when it does not exist yet.
 
 ## Cursor
 
@@ -149,10 +149,10 @@ Devin Desktop was formerly named Windsurf.
 Use this fallback for an agent without a section above. Its format is unverified, so do not guess a rules directory.
 
 - **Detect:** ask the user which agent they use.
-- **AGENTS.md:** check the agent's documentation, or the list of supporting agents on the standard's site.
+- **AGENTS.md:** check the agent’s documentation, or the list of supporting agents on the standard’s site.
 - **Rule files:** none. Use inline mode.
 - **Always-on wrapper:** marked sections in `AGENTS.md`.
-- **Pointer:** when the agent does not read `AGENTS.md`, add one line to the agent's own instruction file that tells it to read `AGENTS.md` before every task. Use the agent's import syntax when its documentation gives one.
+- **Pointer:** when the agent does not read `AGENTS.md`, add one line to the agent’s own instruction file that tells it to read `AGENTS.md` before every task. Use the agent’s import syntax when its documentation gives one.
 - **Limits:** unknown. Tell the user that the format was not verified.
 - **Source:** <https://agents.md/>
 - **Checked:** 2026-12-10
