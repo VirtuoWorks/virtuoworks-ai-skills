@@ -11,6 +11,7 @@ Open-source agent skills from VirtuoWorks. Each skill is a directory under `skil
 | Skill | What it does |
 | --- | --- |
 | [`agent-baseline`](skills/agent-baseline/SKILL.md) | Install always-on operating rules for Cursor, Claude Code, Codex, Antigravity, and other coding agents. |
+| [`ux-writing`](skills/ux-writing/SKILL.md) | Write, audit, and fix interface copy in English and French, in a casual or professional register. |
 | [`drupal-sdc`](skills/drupal-sdc/SKILL.md) | Scaffold, migrate, and audit Drupal Single-Directory Components. |
 
 ## Install
@@ -46,6 +47,24 @@ It covers Cursor, Claude Code, Codex, Antigravity, GitHub Copilot, Devin Desktop
 Read [SKILL.md](skills/agent-baseline/SKILL.md) for the entry point. The references cover [installing and updating](skills/agent-baseline/references/installing.md), [the file format of each agent](skills/agent-baseline/references/targets.md), and [customizing the rules](skills/agent-baseline/references/customizing.md).
 
 The skill never overwrites an existing instruction file. It merges, shows the diff, and keeps your project's own content.
+
+## ux-writing
+
+An agent skill for interface copy: buttons, labels, errors, empty states, confirmations, notifications, and locale files. It writes in English and in France French, in a casual or a professional register. It removes robotic AI phrasing and literal translations, keeps every fact and placeholder, and corrects typography.
+
+The skill has three commands. `write` drafts new copy, `audit` reports findings without changing anything, and `fix` rewrites the strings.
+
+- `$ux-writing audit src/locales and report what reads like machine copy.`
+- `$ux-writing fix the French checkout errors. The app uses vous.`
+- `$ux-writing write the empty state for saved searches, casual tone, English and French.`
+
+Read [SKILL.md](skills/ux-writing/SKILL.md) for the entry point. The references cover [voice](skills/ux-writing/references/voice.md), [interface patterns](skills/ux-writing/references/patterns.md), [English](skills/ux-writing/references/english.md), [French](skills/ux-writing/references/french.md), [audits](skills/ux-writing/references/audit.md), and [fixes](skills/ux-writing/references/fix.md).
+
+Its copy checker needs PHP 8.2+ and no dependencies. It reads JSON locale files, PO and POT catalogues, and text files.
+
+```sh
+php .agents/skills/ux-writing/scripts/copy-check.php --help
+```
 
 ## drupal-sdc
 
