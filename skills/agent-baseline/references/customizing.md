@@ -25,7 +25,7 @@ Remove a whole group, heading included. Keep the numbers of the remaining constr
 
 ## Changing the communication style
 
-`agent-behavior` rules 12 to 17 ask for a terse, fragment-based style. To use the plainer style of `AGENTS.md` section 7 alone, remove the “Communication style” section from `agent-behavior`. To use another style, replace those rules and keep the section heading.
+`agent-behavior` rules 12 to 17 ask for a terse, fragment-based style. Remove the “Communication style” section from `agent-behavior` to use the plainer style of `AGENTS.md` section 7 alone. Replace those rules and keep the section heading to use another style.
 
 ## Dropping the commit message suggestion
 

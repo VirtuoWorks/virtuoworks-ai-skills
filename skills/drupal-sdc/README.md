@@ -8,7 +8,7 @@ Build and review Drupal Single-Directory Components (SDCs). The skill scaffolds 
 npx skills add VirtuoWorks/virtuoworks-ai-skills --skill drupal-sdc
 ```
 
-The [repository README](../../README.md#use-a-skill-in-your-agent) explains how to install for a specific agent and how to call the skill.
+The [repository README](../../README.md#use-a-skill-in-your-agent) explains how to install for a specific agent and how to use the skill.
 
 ## Examples
 
