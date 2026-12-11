@@ -69,13 +69,13 @@ final class Register {
     if ($hasTu && $hasVous) {
       return 'Mixes tu and vous in one string.';
     }
-    if ($register === '' && ($hasTu || $hasVous)) {
-      return 'The catalogue uses tu and vous equally. Pick one register.';
+    $used = $hasTu ? 'tu' : ($hasVous ? 'vous' : '');
+    if ($used === '' || $used === $register) {
+      return NULL;
     }
-    if (($register === 'tu' && $hasVous) || ($register === 'vous' && $hasTu)) {
-      return 'Breaks the catalogue register, which is "' . $register . '".';
-    }
-    return NULL;
+    return $register === ''
+      ? 'The catalogue uses tu and vous equally. Pick one register.'
+      : 'Breaks the catalogue register, which is "' . $register . '".';
   }
 
 }
