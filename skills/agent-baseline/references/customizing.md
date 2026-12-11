@@ -1,12 +1,12 @@
 # Customizing the baseline
 
-Apply a customization to the source the project keeps, then to every agent’s copy. In inline mode that source is `AGENTS.md`. In rules-directory mode each agent has a rule file, and all of them must change together.
+In inline mode, apply a customization to `AGENTS.md`. In rules-directory mode, apply it to the rule file of every installed agent in the same change.
 
-Record each customization in the “Project Learnings” section of `AGENTS.md`, in one line. A later update then keeps the change instead of restoring the baseline.
+Record each customization in one line in the “Project Learnings” section of `AGENTS.md`, so that a later update keeps the change instead of restoring the baseline.
 
 ## Dropping conditional plan constraints
 
-`plan-constraints` has 11 universal constraints and 26 conditional ones. A conditional constraint applies only when its condition is true, so an unused one costs context and nothing else. Drop a group when the project will never meet its condition, or when a file exceeds a size limit.
+`plan-constraints` has 11 universal constraints and 26 conditional ones. A conditional constraint applies only when its condition is true. An unused one costs context and nothing else. Drop a group when the project will never meet its condition, or when a file exceeds a size limit.
 
 | Group | Constraints | Drop when |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Record each customization in the “Project Learnings” section of `AGENTS.md`,
 | Infrastructure | 34–36 | The project has no database, container, or dependency. |
 | Framework & Library Documentation | 37 | Never. |
 
-Remove a whole group, heading included. Keep the numbers of the remaining constraints unchanged, because other rules and earlier plans refer to them.
+Remove the whole group, including its heading. Keep the numbers of the remaining constraints unchanged, because other rules and earlier plans refer to them.
 
 ## Changing the communication style
 
@@ -33,7 +33,7 @@ Remove the “Session closure” section from `agent-behavior` when the project 
 
 ## Relaxing version pinning
 
-Do not remove the rule against `latest`. When the project pins by digest or uses a version range on purpose, say so in the “Conventions specific to this repo” part of `AGENTS.md`. The rule set already tells the agent to follow the project’s existing pinning convention.
+Do not remove the rule against `latest`. When the project pins by digest or uses a version range on purpose, record that in the “Conventions specific to this repo” part of `AGENTS.md`. The rule set already tells the agent to follow the project’s existing pinning convention.
 
 ## Porting the project’s own Cursor rules
 
@@ -42,7 +42,7 @@ A project may already have rules in `.cursor/rules/`. Port them so that other ag
 1. Read each `.mdc` file and classify it by its frontmatter, as the table below shows.
 2. Move Cursor-specific tool or mode names into a Cursor-only note. Keep the rest tool-neutral.
 3. Write the rule for each selected agent with the equivalent activation from [targets](targets.md).
-4. Leave the original `.mdc` file in place, with its body updated to the tool-neutral text.
+4. Keep the original `.mdc` file in place. Replace its body with the tool-neutral text.
 
 | Cursor frontmatter | Meaning | Port as |
 | --- | --- | --- |
