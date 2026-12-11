@@ -1,11 +1,11 @@
 # Interface patterns
 
-Each component has a job. Write to the job, in the register of the product. Examples show English and French in a casual (tu) and a professional (vous) register.
+Each component has its own job. Write each string for that job, in the product’s register. Examples show English and French in a casual (tu) and a professional (vous) register.
 
 ## Buttons and links
 
 - Start with a verb that names the result: Save changes, Send invite, Download invoice.
-- Match the button to the question or title above it. A dialog titled "Delete this project?" has a button that says Delete project.
+- Match the button to the question or title above it. A dialog titled “Delete this project?” has a button that says Delete project.
 - Avoid OK, Yes, Submit, and Click here. Link text says where the link goes.
 - Use sentence case and no final punctuation.
 
@@ -52,9 +52,9 @@ An empty state explains what will appear here and how to start.
 ## Success and progress
 
 - Confirm the result in a full sentence: Your invoice is on its way to you.
-- Skip "successfully". The confirmation already says it worked.
+- Skip “successfully”. The confirmation already says it worked.
 - Celebrate only real milestones. A casual product can be playful here.
-- For progress, say what is happening and, when known, how long it takes.
+- In a progress message, say what is happening and, when you know it, how long it takes.
 
 ## Status and state screens
 
@@ -77,15 +77,15 @@ An empty state explains what will appear here and how to start.
 ## One-time values
 
 - When a secret or code is shown only once, say so in a full sentence: Copy this key now. You won’t be able to see it again.
-- A copy button changes to Copied for a moment, and its accessible name says what it copies.
+- A copy button changes to Copied for a moment. Its accessible name says what it copies.
 
 ## Legal, privacy, and pricing text
 
-Correct spelling, agreement, and typography only. Do not reword a clause, a price condition, a consent text, or an age requirement. Flag unclear passages for a human reviewer.
+Correct only spelling, agreement, typography, and punctuation that keeps the meaning. Do not reword a clause, a price condition, a consent text, or an age requirement. Flag unclear passages for a human reviewer.
 
 ## Accessibility
 
 - Give icon buttons an accessible name that says the action: Close dialog.
 - Write link text that makes sense out of context.
-- Do not rely on color, position, or shape alone: write "the Save button", not "the green button".
+- Do not rely on color, position, or shape alone. Write “the Save button”, not “the green button”.
 - Keep screen-reader announcements short and polite.

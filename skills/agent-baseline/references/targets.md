@@ -1,10 +1,10 @@
 # Targets
 
-Each section describes one agent: how to detect it, whether it reads `AGENTS.md`, where its rule files go, and how a rule is marked as always applied. Every fact was checked against the agent's official documentation on the date shown. Agents change these conventions often. When a project's agent behaves differently, read the source page again and follow it.
+Each section describes one agent: how to detect it, whether it reads `AGENTS.md`, where its rule files go, and how to mark a rule as always applied. Each fact matches the agent’s official documentation on the date in the section’s **Checked** field. Agents change these conventions often. When a project’s agent behaves differently, read the page in the section’s **Source** field again and follow it.
 
-In the wrappers below, `<description>` is the `description` value from the asset's frontmatter. `<rule body>` is the asset from its first heading to its end, without the frontmatter and the blank line after it.
+In the wrappers below, `<description>` is the `description` value from the asset’s frontmatter. `<rule body>` is the asset from its first heading to its end, without the frontmatter and the blank line after it.
 
-An existing `AGENTS.md` does not identify an agent. Create an agent's rules directory when it does not exist yet.
+An existing `AGENTS.md` does not identify an agent. Create an agent’s rules directory when it does not exist yet.
 
 ## Cursor
 
@@ -58,7 +58,7 @@ An existing `AGENTS.md` does not identify an agent. Create an agent's rules dire
 
 - **Detect:** `.agents/rules/` or `.agent/rules/` directory.
 - **AGENTS.md:** read natively from the workspace folder and its parent folders up to the repository root.
-- **Rule files:** `.agents/rules/<rule>.md`. Only files directly in that directory are read.
+- **Rule files:** `.agents/rules/<rule>.md`. Antigravity reads only the files directly in that directory.
 - **Always-on wrapper:**
 
   ```markdown
@@ -71,7 +71,7 @@ An existing `AGENTS.md` does not identify an agent. Create an agent's rules dire
 
 - **Other activations:** `trigger: glob` with `globs`, `trigger: model_decision` with `description`, or `trigger: manual`.
 - **Pointer:** none needed.
-- **Limits:** 24,000 bytes per rule file. Always-on rules share a budget of 20,000 tokens, and the largest files are reduced to pointers beyond it.
+- **Limits:** 24,000 bytes per rule file. Always-on rules share a budget of 20,000 tokens. Beyond it, Antigravity reduces the largest files to pointers.
 - **Avoid:** `.agent/rules/`, which is the legacy location. Leave existing files there alone and tell the user.
 - **Source:** <https://antigravity.google/docs/rules-workflows>
 - **Checked:** 2026-12-10
@@ -136,7 +136,7 @@ Devin Desktop was formerly named Windsurf.
 ## Gemini CLI
 
 - **Detect:** `GEMINI.md` file, or `.gemini/` directory.
-- **AGENTS.md:** not read by default. A project setting can change that, but this skill does not write settings.
+- **AGENTS.md:** not read by default. A project setting can change that. This skill does not write settings.
 - **Rule files:** none. Use inline mode.
 - **Always-on wrapper:** marked sections in `AGENTS.md`.
 - **Pointer:** a line that reads `@./AGENTS.md` in `GEMINI.md`. Create `GEMINI.md` with that single line when the project has none.
@@ -149,18 +149,18 @@ Devin Desktop was formerly named Windsurf.
 Use this fallback for an agent without a section above. Its format is unverified, so do not guess a rules directory.
 
 - **Detect:** ask the user which agent they use.
-- **AGENTS.md:** check the agent's documentation, or the list of supporting agents on the standard's site.
+- **AGENTS.md:** check the agent’s documentation, or the list of supporting agents on the standard’s site.
 - **Rule files:** none. Use inline mode.
 - **Always-on wrapper:** marked sections in `AGENTS.md`.
-- **Pointer:** when the agent does not read `AGENTS.md`, add one line to the agent's own instruction file that tells it to read `AGENTS.md` before every task. Use the agent's import syntax when its documentation gives one.
-- **Limits:** unknown. Tell the user that the format was not verified.
+- **Pointer:** when the agent does not read `AGENTS.md`, add one line to the agent’s own instruction file that tells it to read `AGENTS.md` before every task. Use the agent’s import syntax when its documentation gives one.
+- **Limits:** unknown. Tell the user that you could not verify the format.
 - **Source:** <https://agents.md/>
 - **Checked:** 2026-12-10
 
 ## Loading rules once
 
-An agent that reads both `AGENTS.md` and its own rule files would load an inlined rule twice. The two modes in [installing](installing.md) prevent that: rule sets go either into rule files for every selected agent, or into `AGENTS.md` for all of them.
+An agent that reads both `AGENTS.md` and its own rule files would load an inlined rule twice. The two modes in [installing](installing.md) prevent that. Rules-directory mode puts the rule sets in rule files for every selected agent. Inline mode puts them in `AGENTS.md` only.
 
 ## Sizes
 
-The baseline `AGENTS.md` with the three rule sets inlined is about 22 KiB before the project context is filled. That fits the Codex default of 32 KiB. It is close to the 24,000 bytes that Antigravity allows for a rule file, so prefer rules-directory mode when Antigravity is the only agent.
+The baseline `AGENTS.md` with the three rule sets inlined is about 22 KiB before you fill the project context. That fits the Codex default of 32 KiB. It is close to the 24,000 bytes that Antigravity allows for a rule file. Prefer rules-directory mode when Antigravity is the only agent.

@@ -4,18 +4,18 @@ A fix rewrites existing strings, applies typography fixes, and reports what chan
 
 ## Procedure
 
-1. Run the [audit](audit.md) steps up to the report. Keep the findings as the work list.
+1. Run the [audit](audit.md) steps up to the report. Use the findings as your work list.
 2. Apply the mechanical fixes with the checker:
 
    ```sh
    php <skill-dir>/scripts/copy-check.php --fix <paths>
    ```
 
-   It fixes spacing, apostrophes, quotes, and ellipses in place and leaves the file layout untouched. It reports any value it could not locate, such as a value written with escape sequences. Fix those by hand.
+   It fixes spacing, apostrophes, quotes, and ellipses in place without changing the file layout. It reports any value it could not locate, such as a value written with escape sequences. Fix those by hand.
 3. Rewrite the wording, string by string, following [voice](voice.md), [interface patterns](patterns.md), and the language reference. When the meaning of a string is unclear, such as what an action does, ask the user before rewriting it, or leave it unchanged and list it for review.
 4. Settle the glossary: one term per concept across every file and language. Add the terms to the project’s glossary when it has one. Otherwise list them in the report.
 5. Run the checker again. Resolve what it still reports, or explain why a finding stays.
-6. Show the diff and report.
+6. Show the diff and write the report.
 
 ## Never change
 
@@ -28,7 +28,7 @@ A fix rewrites existing strings, applies typography fixes, and reports what chan
 
 ## Legal, privacy, pricing, and contract text
 
-Correct spelling, agreement, accents, typography, and punctuation that does not change the meaning, such as a missing comma after an introductory phrase. Do not reword. List every correction with its reason, and flag passages that look wrong for a human reviewer.
+Correct spelling, agreement, accents, typography, and punctuation that does not change the meaning, such as a missing comma after an introductory phrase. Do not reword. List every correction with its reason. Flag passages that look wrong for a human reviewer.
 
 ## Rewriting a translation
 
@@ -36,7 +36,7 @@ Start from the meaning of the source string, not from its words. Write the sente
 
 ## Report
 
-- The files changed, with the number of strings rewritten and fixed by the checker.
+- The files changed, with the number of strings you rewrote and the number the checker fixed.
 - The glossary decisions.
 - The strings left for human review, with the reason.
 - The checker findings that remain, with the reason each one stays.

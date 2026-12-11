@@ -29,7 +29,7 @@ final class PhrasesTest extends TestCase {
       'en' => [
         'A seamless start', 'We leverage it', 'Successfully saved', 'Something went wrong', 'Are you sure?',
         'Click here', 'Please note the date', 'No signup, no fuss', 'Not just a list', 'Oops', 'OK',
-        'Your city. Your rules.',
+        'Your city. Your rules.', 'To call it yourself, type /help and your request.',
       ],
       'fr' => [
         'Un démarrage sans effort', 'Une erreur est survenue', 'Êtes-vous sûr ?', 'Clique ici', 'Veuillez noter la date',
@@ -37,6 +37,7 @@ final class PhrasesTest extends TestCase {
         'Pour adresser le problème', 'Initier le transfert', 'Sauver le fichier', 'Cela fait du sens',
         'La personne en charge de', 'Je réalise que', 'Un rendu consistant', 'Les utilisateur·ices', 'Oups',
         'Fichier uploadé', 'OK', 'Ta ville. Tes règles.',
+        'Pour l’ouvrir, clique sur le dossier.',
       ],
     ];
     $cases = [];
@@ -56,6 +57,8 @@ final class PhrasesTest extends TestCase {
     self::assertSame([], $phrases->find('Your file is ready.', 'en'));
     self::assertSame([], $phrases->find('Votre fichier est prêt.', 'fr'));
     self::assertSame([], $phrases->find('Click here', ''));
+    self::assertSame([], $phrases->find('Type /help to see the commands.', 'en'));
+    self::assertSame([], $phrases->find('Clique sur le dossier pour l’ouvrir.', 'fr'));
   }
 
 }

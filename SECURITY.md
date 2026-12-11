@@ -6,7 +6,7 @@ Report vulnerabilities privately through [GitHub security advisories](https://gi
 
 ## Keep secrets and private data out
 
-This repository is public, and skills are often distilled from private client work. Everything committed here is published permanently, including the history of every pushed branch.
+This repository is public. Its skills are often distilled from private client work. Everything you commit here stays public permanently, including the history of every branch you push.
 
 Never commit any of the following, in skill files, examples, test fixtures, commit messages, or pull request text:
 
@@ -17,12 +17,12 @@ Never commit any of the following, in skill files, examples, test fixtures, comm
 - Private email addresses and phone numbers.
 - Agent session transcripts and local agent settings.
 
-Use placeholders such as `example.com`, `my_theme`, and `teaser-card`. Generalize an example taken from a real project until the project can no longer be recognized.
+Use placeholders such as `example.com`, `my_theme`, and `teaser-card`. Generalize an example taken from a real project until nobody can recognize the project.
 
-Three guards back this up, and none of them replaces reading your own diff:
+Three guards check your changes. None of them replaces reading your own diff.
 
 - The `pre-commit` hook scans staged changes with [gitleaks](https://github.com/gitleaks/gitleaks). Enable the hooks as described in [CONTRIBUTING.md](CONTRIBUTING.md#set-up).
-- The "Secret scan" workflow checks the full history in CI.
+- The “Secret scan” workflow checks the full history in CI.
 - GitHub push protection rejects pushes that contain known token formats.
 
 Scanners find token formats. They do not recognize a client name or an internal hostname.
