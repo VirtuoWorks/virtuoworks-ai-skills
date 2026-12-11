@@ -26,12 +26,17 @@ The rules in this section are critical. They take priority over every other inst
 
 - `skills/<name>/` holds one skill. Its frontmatter `name` matches the directory name.
 - `tests/<name>/` holds the skill’s tests. They are not installed with the skill.
-- The repository root holds the tooling shared by every skill.
+- The repository root holds the tooling and CI workflows shared by every skill.
 
-Every skill’s executable code requires 100% line coverage from unit and end-to-end tests. Coverage-ignore annotations are disabled. Run these before proposing a change. Report any check you could not run.
+Skill tests do not have to be written in PHP. Use the test runner and linter that fit the skill: PHPUnit and PHP_CodeSniffer for PHP skills, ShellCheck and Bats for shell scripts or shell-tested skills, or another standard tool wired into CI.
+
+Every skill’s executable code requires 100% line coverage from unit and end-to-end tests. Coverage-ignore annotations are disabled. Run the checks that apply before proposing a change. Report any check you could not run.
 
 ```sh
 composer phpcs
 composer test:coverage
+shellcheck .githooks/commit-msg .githooks/pre-commit
+find skills tests -type f \( -name '*.sh' -o -name '*.bats' \) -exec shellcheck {} +
+find tests -type f -name '*.bats' -exec bats {} +
 sh tests/hooks/commit-msg-test.sh
 ```
