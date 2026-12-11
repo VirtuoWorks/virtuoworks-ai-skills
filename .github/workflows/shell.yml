@@ -1,0 +1,46 @@
+name: Shell checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Lint shell scripts and Bats tests with ShellCheck
+        env:
+          SHELLCHECK_IMAGE: koalaman/shellcheck@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d # v0.11.0
+        run: |
+          mapfile -t files < <(
+            printf '%s\n' .githooks/commit-msg .githooks/pre-commit
+            find skills tests -type f \( -name '*.sh' -o -name '*.bats' \) | sort
+          )
+          if [ "${#files[@]}" -gt 0 ]; then
+            docker run --rm --volume "$GITHUB_WORKSPACE:/repo:ro" --workdir /repo \
+              "$SHELLCHECK_IMAGE" "${files[@]}"
+          fi
+
+      - name: Set up Bats
+        uses: bats-core/bats-action@3566550e0f594451ac0f58fcbfdeca93aa29a45e # v4.1.0
+        with:
+          bats-version: '1.13.0'
+          support-install: false
+          assert-install: false
+          detik-install: false
+          file-install: false
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Bats tests
+        run: |
+          mapfile -t suites < <(find tests -type f -name '*.bats' | sort)
+          if [ "${#suites[@]}" -gt 0 ]; then
+            bats "${suites[@]}"
+          else
+            echo "No Bats test files found."
+          fi
