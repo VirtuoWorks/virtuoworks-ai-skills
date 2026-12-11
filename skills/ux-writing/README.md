@@ -10,7 +10,7 @@ It removes robotic AI phrasing and literal translations, keeps every fact and pl
 npx skills add VirtuoWorks/virtuoworks-ai-skills --skill ux-writing
 ```
 
-The [repository README](../../README.md#use-a-skill-in-your-agent) explains how to install for a specific agent and how to call the skill.
+The [repository README](../../README.md#use-a-skill-in-your-agent) explains how to install for a specific agent and how to use the skill.
 
 ## Commands
 
@@ -30,7 +30,7 @@ Before it writes anything, the agent settles four points: the language, the regi
 
 ## Copy checker
 
-The checker finds mechanical faults: French spacing, straight quotes, three dots instead of an ellipsis, dashes used as pauses, text in capitals, mixed “tu” and “vous”, and known filler phrases and calques. It reads JSON locale files, PO and POT catalogues, and text files with one string per line.
+The checker finds mechanical faults: French spacing, straight quotes, three dots instead of an ellipsis, dashes used as pauses, text in capitals, mixed “tu” and “vous”, instructions that put the purpose before the action, and known filler phrases and calques. It reads JSON locale files, PO and POT catalogues, and text files with one string per line.
 
 It needs PHP 8.2 or later and nothing else. Its `--fix` option corrects typography only. Tone and clarity are left to the agent.
 

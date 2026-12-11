@@ -41,7 +41,7 @@ Read the references that the task needs.
 
 ## Copy checker
 
-The [checker script](scripts/copy-check.php) needs PHP 8.2 or later and no dependencies. It finds the mechanical faults that a reader misses: French spacing, straight quotes and apostrophes, three dots, doubled spaces, dashes used as pauses, shouting, mixed tu and vous, and phrases that signal filler, vague errors, or calques.
+The [checker script](scripts/copy-check.php) needs PHP 8.2 or later and no dependencies. It finds the mechanical faults that a reader misses: French spacing, straight quotes and apostrophes, three dots, doubled spaces, dashes used as pauses, shouting, mixed tu and vous, instructions that put the purpose before the action, and phrases that signal filler, vague errors, or calques.
 
 ```sh
 php <skill-dir>/scripts/copy-check.php --help

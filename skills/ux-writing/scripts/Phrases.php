@@ -25,6 +25,8 @@ final class Phrases {
 
   private const OK = 'A bare OK says nothing. Name the action, such as Delete photos.';
 
+  private const ACTION_FIRST = 'Purpose before the action. Start with the action and end with its purpose, as in "Type /help to see the commands".';
+
   private const EN = [
     '/\b(?:seamless(?:ly)?|effortless(?:ly)?|unleash\w*|supercharge\w*|revolutioni[sz]\w*|game[- ]changer|cutting[- ]edge|next[- ]level)\b/iu' => self::HYPE,
     '/\b(?:delve|leverag\w+|utili[sz]\w+)\b/iu' => 'Inflated word. Use a plain verb such as use, explore, or try.',
@@ -37,6 +39,7 @@ final class Phrases {
     '/\bnot just\b/iu' => '"Not just X" contrast is an AI cadence. State the benefit directly.',
     '/\b(?:oops|whoops|uh-oh)\b/iu' => 'Interjection. In an error, say what happened instead.',
     '/^ok(?:ay)?$/iu' => self::OK,
+    '/(?:^|[.!?] )To [^,.]{1,60}, (?:click|tap|type|select|choose|press|open|run|enter|go to)\b/u' => self::ACTION_FIRST,
     self::FRAGMENTS => self::SLOGAN,
   ];
 
@@ -47,6 +50,7 @@ final class Phrases {
     '/\bclique[zr]? ici\b/iu' => self::LINK,
     '/\b(?:veuillez noter|n[’\']hésite[rz]? pas)\b/iu' => self::FILLER,
     '/\bpas de [\p{L}-]+, pas de [\p{L}-]+\b/iu' => self::SLOGAN,
+    '/(?:^|[.!?] )Pour [^,.]{1,60}, (?:cliqu|tap|saisi|sélectionn|choisi|appui|ouvr|lance|va |allez )\w*/u' => self::ACTION_FIRST,
     '/\bbienvenue à bord\b/iu' => 'Cliché. Say what the person can do first.',
     '/\bdigital(?:e|es|aux)?\b/iu' => 'Calque of "digital". Use "numérique".',
     '/\bsupport(?:e|ent|er|é|ée|és|ées)\b/iu' => 'Calque of "support". Use "prendre en charge" or "être compatible avec".',

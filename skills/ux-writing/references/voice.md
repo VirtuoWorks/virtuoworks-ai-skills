@@ -35,6 +35,8 @@ Machine-written copy has a recognizable rhythm. Rewrite every one of these shape
 | Passive that hides the actor | The file could not be uploaded. | We couldn’t upload the file because it’s over 20 MB. |
 | "Not just X, it’s Y" | It’s not just a calendar, it’s your week. | See your meetings and tasks for the week in one place. |
 | Hype and filler | Seamlessly unleash your productivity. | See all your tasks for the week on one screen. |
+| Purpose before the action | To call it yourself, type /help and your request. | Type `/help` and your request to use the command. |
+| One fact split into a description and an add-on clause | Each plan is a folder in your account, and you share each one on its own. | Each plan is shared on its own from its folder in your account. |
 | Dash used as a pause | Your trial ends soon — upgrade now. | Your trial ends on 12 March. Upgrade to keep your projects. |
 
 A short sentence is fine. A string of clipped fragments is not. Read the copy aloud: if it sounds like a trailer voice-over, rewrite it.
@@ -43,6 +45,8 @@ A short sentence is fine. A string of clipped fragments is not. Read the copy al
 
 - Address the reader as "you" (tu or vous in French). Use "we" for the company only when it helps, such as an apology or a promise you can keep.
 - Lead with what matters to the person, then the detail.
+- Start an instruction with the action and end it with its purpose: “Type `/help` to see the commands”, not “To see the commands, type `/help`”.
+- State one fact once, in one clause. Do not describe the thing in one clause and add what the person does with it in a second clause joined by “and you”.
 - Use active verbs and name the actor.
 - Prefer positive instructions: say what to do rather than what not to do.
 - One idea per sentence. Two short sentences beat one long one.
