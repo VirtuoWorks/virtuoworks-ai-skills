@@ -2,7 +2,7 @@
 
 ## Discovery and compatibility
 
-Place a component beneath the owning theme or module's `components/` directory. Subdirectories can organize related components. Drupal resolves a component by `provider:component-name`, where the provider is the theme or module machine name. Use the same component name for the metadata and Twig files. Choose a new name only after checking the provider's existing IDs.
+Place a component beneath the owning theme or module’s `components/` directory. Subdirectories can organize related components. Drupal resolves a component by `provider:component-name`, where the provider is the theme or module machine name. Use the same component name for the metadata and Twig files. Choose a new name only after checking the provider’s existing IDs.
 
 | Target core | What to check |
 | --- | --- |
@@ -18,9 +18,9 @@ For a wider compatibility range, use a typed appearance prop such as `appearance
 - Declare prop types in `props` as JSON Schema. List required props and constrain values with ranges or enums where callers need a finite choice. Describe expected inputs in the metadata. If a default affects rendering, implement and test the fallback.
 - Use slots for markup, Drupal render arrays, and caller-selected child components. Use a Twig variable with `include()` for a caller-supplied value. Use a Twig block with `embed` when the caller supplies block content. If PHP renders the component, expose the corresponding Twig block for each slot that the caller fills through `#slots`.
 - Declare a prop schema in every module component. Use schemas in themes as well, even when optional. A theme can require them with `enforce_prop_schemas: true` in its `.info.yml`. For a component without props, use an object schema with `properties: {}`.
-- Keep the template usable in multiple contexts. Use semantic HTML, keep heading levels appropriate to the caller, and use native controls when possible. Retain Drupal's `attributes` object on the component root. Use unique IDs when a control must refer to another element. Leave Twig autoescaping enabled.
+- Keep the template usable in multiple contexts. Use semantic HTML, keep heading levels appropriate to the caller, and use native controls when possible. Retain Drupal’s `attributes` object on the component root. Use unique IDs when a control must refer to another element. Leave Twig autoescaping enabled.
 
-Drupal's documentation distinguishes authoring rules from runtime validation. Use the target environment's component validation configuration and check invalid inputs in development. Use the schema that ships with the target core version for editor support. [Component creation](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/creating-a-single-directory-component) · [Props and slots](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/what-are-props-and-slots-in-drupal-sdc-theming) · [Annotated metadata](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/annotated-example-componentyml)
+Drupal’s documentation distinguishes authoring rules from runtime validation. Use the target environment’s component validation configuration and check invalid inputs in development. Use the schema that ships with the target core version for editor support. [Component creation](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/creating-a-single-directory-component) · [Props and slots](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/what-are-props-and-slots-in-drupal-sdc-theming) · [Annotated metadata](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/annotated-example-componentyml)
 
 ## Scaffold a card
 
@@ -35,7 +35,7 @@ JSON
 
 Use `--help` for the input contract and `--dry-run` before the provider path to preview the file list. Omit the declaration for an empty prop schema and Twig wrapper. The command rejects existing destinations and IDs so it can be retried without replacing edits. It requires PHP 8.2+ and a filesystem that supports provider directory locking. [Agent Skills script guidance](https://agentskills.io/skill-creation/using-scripts)
 
-Use `--with-unit-test` for new components. Run the generated unit test with the project's Drupal PHPUnit configuration. With Drupal core's configuration and the web root shown above, run this from the project root.
+Use `--with-unit-test` for new components. Run the generated unit test with the project’s Drupal PHPUnit configuration. With Drupal core’s configuration and the web root shown above, run this from the project root.
 
 ```sh
 vendor/bin/phpunit -c web/core/phpunit.xml.dist web/themes/custom/my_theme/tests/src/Unit/CardSdcTest.php
@@ -105,11 +105,11 @@ return [
 
 ## Test the component
 
-Use the project's existing unit and end-to-end suites. A page test can cover several SDCs when it asserts the rendered behavior of each affected component. Use deterministic fixtures through the real Drupal caller or a representative Drupal test page.
+Use the project’s existing unit and end-to-end suites. A page test can cover several SDCs when it asserts the rendered behavior of each affected component. Use deterministic fixtures through the real Drupal caller or a representative Drupal test page.
 
 - **Unit tests** verify public features. Pass representative props and slots and assert the relevant defaults, variants, empty inputs, or edge cases. For the card, check that an omitted heading level renders an `h2` and that an empty summary renders cleanly. For style-only changes, run the existing feature tests and put the new layout or visibility assertion in the browser test.
-- **End-to-end tests** verify the affected output on a Drupal page. Assert visible content, semantic roles and accessible names, and the state the change is meant to produce. A Drupal functional test can verify server-rendered HTML. Use the project's real-browser suite for responsive layout, CSS visibility, keyboard interaction, JavaScript, and AJAX. For a responsive change, assert the expected layout on both sides of the affected breakpoint. For an AJAX change, interact with newly inserted markup and assert one action per interaction after behaviors reattach. [Drupal functional tests](https://www.drupal.org/docs/develop/automated-testing/phpunit-in-drupal/creating-functional-tests-simulated-browser) · [Drupal real-browser tests](https://www.drupal.org/docs/develop/automated-testing/phpunit-in-drupal/creating-functionaljavascript-tests-real-browser)
-- **Integration and efficiency checks** cover the changed behavior. Add a Drupal kernel assertion when component discovery, render arrays, library attachment, or cacheability needs focused coverage. For interactive changes, verify keyboard and focus behavior and use the project's accessibility tools. When assets change, build them and verify that the page receives the expected CSS and JS without duplicate delivery. When cache behavior changes, check cache contexts, tags, and max-age. Use the project's performance budget or comparable before-and-after measurements when performance is affected. [Drupal core component rendering tests](https://api.drupal.org/api/drupal/core%21tests%21Drupal%21KernelTests%21Components%21ComponentRenderTest.php/11.x) · [W3C accessibility evaluation](https://www.w3.org/WAI/test-evaluate/tools/) · [Drupal render cacheability](https://www.drupal.org/docs/drupal-apis/render-api/cacheability-of-render-arrays)
+- **End-to-end tests** verify the affected output on a Drupal page. Assert visible content, semantic roles and accessible names, and the state the change is meant to produce. A Drupal functional test can verify server-rendered HTML. Use the project’s real-browser suite for responsive layout, CSS visibility, keyboard interaction, JavaScript, and AJAX. For a responsive change, assert the expected layout on both sides of the affected breakpoint. For an AJAX change, interact with newly inserted markup and assert one action per interaction after behaviors reattach. [Drupal functional tests](https://www.drupal.org/docs/develop/automated-testing/phpunit-in-drupal/creating-functional-tests-simulated-browser) · [Drupal real-browser tests](https://www.drupal.org/docs/develop/automated-testing/phpunit-in-drupal/creating-functionaljavascript-tests-real-browser)
+- **Integration and efficiency checks** cover the changed behavior. Add a Drupal kernel assertion when component discovery, render arrays, library attachment, or cacheability needs focused coverage. For interactive changes, verify keyboard and focus behavior and use the project’s accessibility tools. When assets change, build them and verify that the page receives the expected CSS and JS without duplicate delivery. When cache behavior changes, check cache contexts, tags, and max-age. Use the project’s performance budget or comparable before-and-after measurements when performance is affected. [Drupal core component rendering tests](https://api.drupal.org/api/drupal/core%21tests%21Drupal%21KernelTests%21Components%21ComponentRenderTest.php/11.x) · [W3C accessibility evaluation](https://www.w3.org/WAI/test-evaluate/tools/) · [Drupal render cacheability](https://www.drupal.org/docs/drupal-apis/render-api/cacheability-of-render-arrays)
 
 ## Styles and behavior
 
@@ -125,15 +125,15 @@ Write `components/card/card.css` directly, or use `components/card/card.scss` as
 }
 ```
 
-Prefer the project's existing Sass build. For a standalone Dart Sass build, run the following from the provider directory and include the generated CSS in the deployment.
+Prefer the project’s existing Sass build. For a standalone Dart Sass build, run the following from the provider directory and include the generated CSS in the deployment.
 
 ```sh
 sass --no-source-map components/card/card.scss components/card/card.css
 ```
 
-Use selectors scoped to the component and keep shared tokens in the existing design system. If a component also imports Sass partials, check the generated CSS for repeated resets or rules. Check relative asset URLs against the generated file's location. [Component asset discovery](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/creating-a-single-directory-component) · [Dart Sass CLI](https://sass-lang.com/documentation/cli/dart-sass/)
+Use selectors scoped to the component and keep shared tokens in the existing design system. If a component also imports Sass partials, check the generated CSS for repeated resets or rules. Check relative asset URLs against the generated file’s location. [Component asset discovery](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/creating-a-single-directory-component) · [Dart Sass CLI](https://sass-lang.com/documentation/cli/dart-sass/)
 
-Drupal attaches same-named CSS and JS when the component renders. If extra files or dependencies are needed, add them under the component metadata's `libraryOverrides`. For JS that initializes after AJAX or BigPipe inserts markup, attach a Drupal behavior scoped to its context and use `once()` to avoid binding twice.
+Drupal attaches same-named CSS and JS when the component renders. If extra files or dependencies are needed, add them under the component metadata’s `libraryOverrides`. For JS that initializes after AJAX or BigPipe inserts markup, attach a Drupal behavior scoped to its context and use `once()` to avoid binding twice.
 
 ```yaml
 libraryOverrides:
@@ -142,4 +142,4 @@ libraryOverrides:
     - core/once
 ```
 
-Use `replaces` in a theme's component metadata for a compatible component replacement. Confirm that both sides have schemas and that the replacement satisfies core's contract checks. For changes limited to upstream assets, use `libraries-override` or `libraries-extend` on the generated library as appropriate. [SDC FAQ](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/frequently-asked-questions) · [JavaScript API](https://www.drupal.org/docs/drupal-apis/javascript-api/javascript-api-overview)
+Use `replaces` in a theme’s component metadata for a compatible component replacement. Confirm that both sides have schemas and that the replacement satisfies core’s contract checks. For changes limited to upstream assets, use `libraries-override` or `libraries-extend` on the generated library as appropriate. [SDC FAQ](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components/frequently-asked-questions) · [JavaScript API](https://www.drupal.org/docs/drupal-apis/javascript-api/javascript-api-overview)

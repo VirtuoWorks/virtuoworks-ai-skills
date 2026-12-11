@@ -12,13 +12,13 @@ Identify the active theme, base themes, custom modules, Drupal version range, an
 
 Group candidates by UI role and DOM structure. Ignore superficial whitespace and formatting on the first comparison. Compare meaningful elements, links or buttons, heading and labeling behavior, props and slots, variants, JS hooks, and computed styles. Read at least one caller for each candidate before proposing a merge. For interactive candidates, compare their focus, keyboard, and state changes.
 
-Choose the change that preserves each caller's contract:
+Choose the change that preserves each caller’s contract:
 
 | Evidence | Proposed change |
 | --- | --- |
 | Same semantics, inputs, behavior, and asset requirements | Pick the existing component with the clearer contract and migrate callers to it. Add an adapter if its public contract differs. |
 | Same semantics with a finite appearance difference | Use a native variant where supported or a typed appearance prop for older core. |
-| Same container with different nested content | Share the container and expose a slot for the caller's content. |
+| Same container with different nested content | Share the container and expose a slot for the caller’s content. |
 | Similar visuals with different roles or behavior | Keep separate components. Consider sharing design tokens or a smaller primitive where the shared behavior is real. |
 
 Prioritize shared components with repeated maintenance or credible drift. When a component has several unrelated props or branches, trace those combinations to callers. Extract a smaller component only where its contract is useful independently. Test the candidate with missing optional content and repeated instances.
