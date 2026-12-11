@@ -1,0 +1,3 @@
+interface:
+  display_name: "Bitbucket PR images"
+  short_description: "Upload and embed inline images in Bitbucket Cloud PRs"
