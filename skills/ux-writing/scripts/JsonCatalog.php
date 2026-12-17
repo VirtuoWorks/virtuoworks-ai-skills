@@ -16,7 +16,9 @@ final class JsonCatalog implements CatalogInterface {
   /**
    * The string leaves of the document, keyed by their dotted path.
    *
-   * @var array<string, string>
+   * PHP stores a numeric path such as "0" or "404" as an integer key.
+   *
+   * @var array<int|string, string>
    */
   private array $strings = [];
 
@@ -47,7 +49,7 @@ final class JsonCatalog implements CatalogInterface {
     foreach ($this->strings as $key => $text) {
       preg_match($this->pattern($text), $this->contents, $match, PREG_OFFSET_CAPTURE);
       $line = isset($match[0]) ? substr_count($this->contents, "\n", 0, $match[0][1]) + 1 : 0;
-      $entries[] = new Entry($key, $text, $line);
+      $entries[] = new Entry((string) $key, $text, $line);
     }
     return $entries;
   }
