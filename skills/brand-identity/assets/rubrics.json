@@ -1,0 +1,12 @@
+{
+  "naming": {
+    "recall": 15, "difference": 15, "audience": 15,
+    "personality": 10, "language": 10, "range": 10, "product": 10,
+    "conversation": 5, "visualPotential": 5, "longevity": 5
+  },
+  "identity": {
+    "recall": 15, "originality": 15, "audience": 15,
+    "personality": 10, "recognition": 10, "product": 10,
+    "sharing": 5, "lettering": 5, "range": 5, "scale": 5, "longevity": 5
+  }
+}

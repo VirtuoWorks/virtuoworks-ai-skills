@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First impressions</title>
+<style>
+*{box-sizing:border-box}body{max-width:48rem;margin:auto;padding:1.5rem;color:#172135;background:#faf9f5;font:1.1rem/1.5 system-ui}
+h1,h2{line-height:1.15}figure{margin:1rem 0;text-align:center;background:white;border-radius:.75rem;overflow:hidden;padding:.6rem;overflow-wrap:anywhere;font-size:2rem;font-weight:bold}
+img{display:block;width:100%;height:auto}textarea{width:100%;font:inherit;margin:.4rem 0 1.2rem}summary,label{display:block}
+summary{cursor:pointer;padding:1rem;color:white;background:#193b65;border-radius:.5rem}summary:focus-visible{outline:4px solid orange}
+details[open] .flash{animation:hide 0s 3s forwards}@keyframes hide{to{visibility:hidden}}
+@media print{summary,.flash,.instructions{display:none}figure,label{break-inside:avoid}textarea{height:9em}}
+</style>
+<main><h1>First impressions</h1>
+<p class="instructions">Take part only if you wish. Skip personal information. Nothing is submitted online. Reloading may erase your notes.</p>
+<details><summary>Show the first idea for three seconds</summary>
+<div class="flash">{{first}}</div></details>
+<p>What do you recall? Write the name and what you think it offers before opening the comparison.</p>
+<label>Your first impression<textarea rows="3" autocomplete="off"></textarea></label>
+<details><summary>Compare the ideas at your own pace</summary>
+{{cards}}
+<label>Which number would you pick and why?<textarea rows="3" autocomplete="off"></textarea></label>
+</details>
+<p class="instructions">If you agree to share, leave the comparison open and print or save your answers as a PDF. Check that all text fits the preview. Otherwise close the page.</p>
+</main></html>

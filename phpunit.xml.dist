@@ -3,6 +3,10 @@
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          cacheDirectory=".phpunit.cache">
     <testsuites>
+        <testsuite name="brand-identity">
+            <directory>tests/brand-identity</directory>
+            <file>tests/brand-identity/brand-help.phpt</file>
+        </testsuite>
         <testsuite name="agent-baseline">
             <directory>tests/agent-baseline</directory>
         </testsuite>
