@@ -12,6 +12,7 @@ Open-source agent skills from VirtuoWorks. Each skill is installed in its own di
 | --- | --- |
 | [`agent-baseline`](skills/agent-baseline/README.md) | Install always-on operating rules for Cursor, Claude Code, Codex, Antigravity, and other coding agents. |
 | [`bitbucket-pr-images`](skills/bitbucket-pr-images/README.md) | Upload local screenshots and embed them inline in Bitbucket Cloud pull requests with `twg`. |
+| [`brand-identity`](skills/brand-identity/README.md) | Choose a name, design a visual identity, or run both with independent reviews. |
 | [`ux-writing`](skills/ux-writing/README.md) | Write, audit, and fix interface copy in English and French, in a casual or professional register. |
 | [`drupal-sdc`](skills/drupal-sdc/README.md) | Scaffold, migrate, and audit Drupal Single-Directory Components. |
 
@@ -36,6 +37,7 @@ Each skill has its own README with examples, requirements, and the list of its f
 
 - [agent-baseline](skills/agent-baseline/README.md) installs `AGENTS.md` and always-on rules for Cursor, Claude Code, Codex, Antigravity, and other agents. It merges with your existing files and never overwrites them.
 - [bitbucket-pr-images](skills/bitbucket-pr-images/README.md) uploads local screenshots to Bitbucket Repository Downloads and embeds them inline in Bitbucket Cloud pull requests or comments. It needs Atlassian’s `twg` CLI and a Standard or Premium Bitbucket Cloud plan.
+- [brand-identity](skills/brand-identity/README.md) interviews the user, screens names and tests visual directions. Its review and delivery tools need PHP 8.2 or later.
 - [ux-writing](skills/ux-writing/README.md) has three commands: `write`, `audit`, and `fix`. Its copy checker needs PHP 8.2 or later.
 - [drupal-sdc](skills/drupal-sdc/README.md) scaffolds typed components for Drupal 10.3 and later. Its scaffolder needs PHP 8.2 or later.
 

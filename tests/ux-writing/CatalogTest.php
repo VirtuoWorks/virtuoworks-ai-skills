@@ -31,6 +31,17 @@ final class CatalogTest extends TestCase {
   }
 
   /**
+   * Checks that a root list and numeric keys give string keys.
+   */
+  public function testJsonNumericKeys(): void {
+    $list = new JsonCatalog("[\n  \"One\",\n  \"Two\"\n]\n");
+    self::assertSame([['0', 'One', 2], ['1', 'Two', 3]], $this->describe($list->entries()));
+
+    $codes = new JsonCatalog("{\n  \"404\": \"Not found\"\n}\n");
+    self::assertSame([['404', 'Not found', 2]], $this->describe($codes->entries()));
+  }
+
+  /**
    * Checks that a JSON fix keeps the layout and never touches keys.
    */
   public function testJsonFix(): void {
