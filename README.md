@@ -13,7 +13,7 @@ Open-source agent skills from VirtuoWorks. Each skill is installed in its own di
 | [`agent-baseline`](skills/agent-baseline/README.md) | Install always-on operating rules for Cursor, Claude Code, Codex, Antigravity, and other coding agents. |
 | [`bitbucket-pr-images`](skills/bitbucket-pr-images/README.md) | Upload local screenshots and embed them inline in Bitbucket Cloud pull requests with `twg`. |
 | [`brand-identity`](skills/brand-identity/README.md) | Choose a name, design a visual identity, or run both with independent reviews. |
-| [`ux-writing`](skills/ux-writing/README.md) | Write, audit, and fix interface copy in English and French, in a casual or professional register. |
+| [`ux-writing`](skills/ux-writing/README.md) | Write, audit, and fix interface copy in English and French, in a casual or professional register, with rules inspired by ASD-STE100 and NF ISO 24495-1. |
 | [`drupal-sdc`](skills/drupal-sdc/README.md) | Scaffold, migrate, and audit Drupal Single-Directory Components. |
 
 ## Use a skill in your agent

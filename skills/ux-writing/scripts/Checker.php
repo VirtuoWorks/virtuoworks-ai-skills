@@ -17,6 +17,8 @@ final class Checker {
 
   private const NNBSP = "\u{202F}";
 
+  private const SENTENCE_END = '[.!?…](?:["”’)»\]]|\x{E000}\d+\x{E001})*(?!\S)';
+
   /**
    * The rules for each language, in the order their fixes apply.
    *
@@ -48,6 +50,8 @@ final class Checker {
         $apostrophe,
         new Rule('quotes', 'Straight quotes. Use “ and ”.', '/"[^"]*"/u', static fn (string $text): string => preg_replace('/"([^"]*)"/u', '“$1”', $text)),
         new Rule('space-before', 'Space before punctuation. English sets ; : ! ? against the word.', '/(?<=\S)[ \x{00A0}\x{202F}]+[;:!?]/u', static fn (string $text): string => preg_replace('/(?<=\S)[ \x{00A0}\x{202F}]+([;:!?])/u', '$1', $text)),
+        new Rule('semicolon', 'Semicolon. Write two sentences instead.', '/;/u'),
+        new Rule('sentence-length', 'Sentence over 25 words. Split it, and keep an instruction within 20 words.', $this->longerThan(25)),
         ...$tail,
       ],
       'fr' => [
@@ -55,6 +59,7 @@ final class Checker {
         $apostrophe,
         new Rule('guillemets', 'Use « » with a no-break space inside.', '/["“”]|«(?![\x{00A0}\x{202F}])|(?<![\x{00A0}\x{202F}])»/u', $this->fixGuillemets(...)),
         new Rule('space-before', 'French needs a no-break space before ; : ! and ?.', '/ [;:!?]|(?<=[\p{L}\p{N})\]»\x{E001}])[;!?]|(?<=[\p{L})\]»\x{E001}]):|(?<=\p{N}):(?!\p{N})/u', $this->fixFrenchSpaces(...)),
+        new Rule('sentence-length', 'Sentence over 30 words, the house limit. Split it, and aim for 20 words.', $this->longerThan(30)),
         ...$tail,
       ],
     ];
@@ -98,6 +103,19 @@ final class Checker {
    */
   public function mask(string $text): string {
     return $this->masker->mask($text)[0];
+  }
+
+  /**
+   * Builds the pattern that finds a sentence longer than a number of words.
+   *
+   * A masked placeholder counts as one word. Punctuation that stands alone,
+   * such as a French colon, does not count.
+   */
+  private function longerThan(int $words): string {
+    $open = '(?!\S*' . self::SENTENCE_END . ')';
+    $word = $open . '(?=\S*[\p{L}\p{N}])\S++';
+    $punctuation = '(?:\s++' . $open . '[^\s\p{L}\p{N}]++(?!\S))*+';
+    return '/(?<!\S)(?:' . $word . $punctuation . '\s++){' . $words . '}\S*[\p{L}\p{N}]/u';
   }
 
   /**

@@ -10,7 +10,7 @@ Pick one register per product and keep it everywhere, including errors and e-mai
 | --- | --- | --- |
 | Suits | Games, consumer apps, hobbies, communities | Business tools, finance, health, administration, B2B |
 | Address in French | tu | vous |
-| Contractions in English | Yes, such as you’re, can’t, and we’ll | Sparingly, because plain forms sound more formal |
+| Contractions in English | Yes, such as you’re, can’t, and we’ll | No. Write cannot, do not, and we will |
 | Warmth | Playful, encouraging, light jokes where nothing is at stake | Calm, courteous, precise |
 | Humor | In success messages, empty states, and onboarding. Never in errors that cost the person something | None |
 | Exclamation marks | One, for a real celebration | Rarely |
@@ -43,13 +43,15 @@ A short sentence is fine. A string of clipped fragments is not. Read the copy al
 
 ## Say it to the person
 
+These rules apply to both languages. The rules inspired by the norms are in [English](english.md#simplified-technical-english) and [French](french.md#langage-clair).
+
 - Address the reader as “you” (tu or vous in French). Use “we” for the company only when it helps, such as in an apology or a promise you can keep.
 - Lead with what matters to the person, then the detail.
 - Start an instruction with the action and end it with its purpose: “Type `/help` to see the commands”, not “To see the commands, type `/help`”.
 - State one fact once, in one clause. Do not describe an item in one clause and add what the person does with it in a second clause joined by “and you”.
 - Use active verbs and name the actor.
 - Prefer positive instructions: say what to do rather than what not to do.
-- Put one idea in each sentence. Two short sentences beat one long one.
+- Put one idea in each sentence. Two short sentences beat one long one. Vary their openings and link related ideas, so that short sentences do not become clipped fragments.
 
 ## Remove model leakage
 
