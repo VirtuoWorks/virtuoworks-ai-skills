@@ -30,7 +30,7 @@ The agent settles four points before it writes anything: the language, the regis
 
 ## Copy checker
 
-The checker finds mechanical faults: French spacing, straight quotes, three dots instead of an ellipsis, dashes used as pauses, text in capitals, mixed “tu” and “vous”, instructions that put the purpose before the action, and known filler phrases and calques. It reads JSON locale files, PO and POT catalogues, and text files with one string per line.
+The checker finds mechanical faults: French spacing, straight quotes, three dots instead of an ellipsis, dashes used as pauses, text in capitals, mixed “tu” and “vous”, instructions that put the purpose before the action, sentences over 25 words in English or 30 in French, English semicolons, and known filler phrases and calques. It reads JSON locale files, PO and POT catalogues, and text files with one string per line.
 
 It needs PHP 8.2 or later and nothing else. Its `--fix` option corrects typography only. The agent handles tone and clarity.
 
