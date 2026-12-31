@@ -1,6 +1,6 @@
 # Interface patterns
 
-Each component has its own job. Write each string for that job, in the product’s register. Examples show English and French in a casual (tu) and a professional (vous) register.
+Each component has its own job. Write each string for that job, in the product’s register. French examples use tu for the casual register and vous for the professional one. English examples with contractions are casual. In the professional register, write the full form: We could not save your changes.
 
 ## Buttons and links
 

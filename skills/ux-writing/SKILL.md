@@ -1,6 +1,6 @@
 ---
 name: ux-writing
-description: Write, audit, and fix user-facing interface copy in English and French, in a casual or professional register. Use for buttons, labels, errors, empty states, confirmations, notifications, onboarding, and locale files, to remove robotic AI phrasing and literal translations and to correct typography.
+description: Write, audit, and fix user-facing interface copy in English and French, in a casual or professional register. Use for buttons, labels, errors, empty states, confirmations, notifications, onboarding, and locale files, to remove robotic AI phrasing and literal translations and to correct typography. Drafts directly in a style inspired by ASD-STE100 in English and NF ISO 24495-1 in French.
 metadata:
   author: VirtuoWorks
 ---
@@ -23,10 +23,27 @@ Settle these four points before writing a word. Read them from the brief, the ex
 
 1. **Language and locale.** English, French (France), or both. Treat each language as its own text, never as a translation of the other.
 2. **Register.** Casual or professional. In French, casual means “tu” and professional means “vous”. Never mix them in one product.
-3. **Audience.** Who reads the screen, what they know, and what state they are in.
+3. **Audience.** One primary reader: who they are, what they know, and what state they are in. When a screen has several audiences, write for the primary one.
 4. **Surface.** The component that shows the string, such as a button, an error, an empty state, or an e-mail. Each one follows its own pattern.
 
 A project style guide or glossary wins over this skill when the two disagree. Report the disagreement.
+
+## Write in the norm’s style from the first draft
+
+Write the first draft in the style of the norm. Do not write freely and simplify afterwards.
+
+| Language | Norm | Rules to apply |
+| --- | --- | --- |
+| English | ASD-STE100, Simplified Technical English | [English](references/english.md#simplified-technical-english) |
+| French | NF ISO 24495-1, langage clair et simple | [French](references/french.md#langage-clair) |
+
+Follow about 70% of each norm. Each reference lists the rules that always apply and the rules that are relaxed for interface copy. The 70% describes that selection. It is not a score to compute or report.
+
+Draft the French from the meaning, with the French rules. Never carry the English rules over to French.
+
+When rules conflict, follow this order: facts and legal text, the project’s style guide, then the norm’s rules with their relaxations.
+
+The result is inspired by the norms. Never state that the copy complies with ASD-STE100 or NF ISO 24495-1.
 
 ## References
 
@@ -34,8 +51,8 @@ Read the references that the task needs.
 
 - [Voice](references/voice.md) covers the two registers, the AI-cadence patterns to remove, sentence rules, model leakage, and facts.
 - [Interface patterns](references/patterns.md) covers each component: buttons, labels, errors, empty states, confirmations, success, status, notifications, permissions, and legal text.
-- [English](references/english.md) covers idiomatic English, capitalization, contractions, punctuation, and numbers.
-- [French](references/french.md) covers France French, tu and vous, calques, typography, amounts, and inclusive phrasing.
+- [English](references/english.md) covers the Simplified Technical English rules, idiomatic English, capitalization, contractions, punctuation, and numbers.
+- [French](references/french.md) covers the langage clair rules, France French, tu and vous, calques, typography, amounts, and inclusive phrasing.
 - [Audit](references/audit.md) gives the read-only review procedure and the report format.
 - [Fix](references/fix.md) gives the rewrite procedure and what must never change.
 
@@ -62,5 +79,13 @@ The checker cannot judge tone, cadence, clarity, or whether a sentence is a calq
 - During an audit, change nothing.
 
 ## Verification
+
+Reread the copy once as the primary reader. One reader is enough: do not simulate a panel or several personas, and do not ask the user to organize a reader test. For each string, answer three questions:
+
+1. What does this tell me?
+2. What do I do next, if anything?
+3. Did I have to read it twice?
+
+Rewrite the strings that fail, then stop. In the report, call this step an agent reread. Never present it as a test with real readers.
 
 Run the checker on every file you changed and report what it still finds. List the strings you rewrote, the terms you settled in the glossary, and the strings you left for human review, with the reason for each.

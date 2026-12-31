@@ -2,6 +2,50 @@
 
 Write the French that people in France say and read. Never translate an English sentence word for word. Start from what the person must understand, then write it in French.
 
+## Langage clair
+
+Write directly in a style inspired by [NF ISO 24495-1](https://www.boutique.afnor.org/en-gb/standard/nf-iso-244951/plain-language-part-1-governing-principles-and-guidelines/fa205143/414454), the French edition of the ISO plain language standard. These rules paraphrase its four principles and adapt them to interface copy.
+
+### Always apply
+
+**Pertinent: the reader gets what they need.**
+
+1. Identify the primary reader and what they already know.
+2. Identify their purpose: finish a task, decide, or understand.
+3. Identify their context: device, time available, and state of mind.
+4. Keep only the content that serves this purpose.
+
+**Repérable: the reader finds it easily.**
+
+5. Order the information for the reader, with what matters most first: Votre paiement a été refusé. Vérifiez la date d’expiration de votre carte.
+6. Write headings that announce what follows: Modifier votre adresse, not Informations.
+
+**Compréhensible: the reader understands it easily.**
+
+7. Choose familiar words, and explain a technical term that you must keep.
+8. Write clear sentences with one idea each and the verb close to its subject.
+9. Write concise sentences: Choisissez une date, not Veuillez procéder à la sélection d’une date.
+10. Write short paragraphs with one topic each.
+11. Keep a respectful tone that neither blames nor patronizes.
+12. Keep the text cohesive: one term per concept, and explicit links such as car, donc, or puis.
+
+**Utilisable: the reader can act on it.**
+
+13. Evaluate the text while you draft it, then reread it once as the primary reader, as [SKILL.md](../SKILL.md#verification) describes.
+
+Aim for 20 words per sentence and never exceed 30. These are house limits, not limits of the norm, which puts the reader’s success before readability measures.
+
+### Relaxed for interface copy
+
+| Guideline of the norm | What to do here |
+| --- | --- |
+| Choose the type of document | The component is already chosen. Follow its [pattern](patterns.md). |
+| Use information design | The design system decides. Report a layout that hides the message. |
+| Separate supplementary information | Use help text or a link when the component offers one. |
+| Consider images and multimedia | Leave them to the design. |
+| Evaluate with readers | The agent’s single reread replaces it. |
+| Keep evaluating after release | Leave it to the product team. |
+
 ## Tu or vous
 
 - Casual products use “tu”. Professional products use “vous”. Choose once and apply the register to every string, including errors, e-mails, and legal summaries.

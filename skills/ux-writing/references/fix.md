@@ -12,10 +12,11 @@ A fix rewrites existing strings, applies typography fixes, and reports what chan
    ```
 
    It fixes spacing, apostrophes, quotes, and ellipses in place without changing the file layout. It reports any value it could not locate, such as a value written with escape sequences. Fix those by hand.
-3. Rewrite the wording, string by string, following [voice](voice.md), [interface patterns](patterns.md), and the language reference. When the meaning of a string is unclear, such as what an action does, ask the user before rewriting it, or leave it unchanged and list it for review.
+3. Rewrite the wording, string by string, directly in the style of the [English](english.md#simplified-technical-english) or [French](french.md#langage-clair) norm, following [voice](voice.md), [interface patterns](patterns.md), and the language reference. When the meaning of a string is unclear, such as what an action does, ask the user before rewriting it, or leave it unchanged and list it for review.
 4. Settle the glossary: one term per concept across every file and language. Add the terms to the project’s glossary when it has one. Otherwise list them in the report.
 5. Run the checker again. Resolve what it still reports, or explain why a finding stays.
-6. Show the diff and write the report.
+6. Reread the result once as the primary reader, as [SKILL.md](../SKILL.md#verification) describes. Run the checker on any string you change.
+7. Show the diff and write the report.
 
 ## Never change
 
@@ -28,7 +29,7 @@ A fix rewrites existing strings, applies typography fixes, and reports what chan
 
 ## Legal, privacy, pricing, and contract text
 
-Correct spelling, agreement, accents, typography, and punctuation that does not change the meaning, such as a missing comma after an introductory phrase. Do not reword. List every correction with its reason. Flag passages that look wrong for a human reviewer.
+Correct spelling, agreement, accents, typography, and punctuation that does not change the meaning, such as a missing comma after an introductory phrase. Do not reword. List every correction with its reason. Flag passages that look wrong for a human reviewer. The rules inspired by the norms do not apply here, so never split or shorten a legal sentence because the checker calls it long.
 
 ## Rewriting a translation
 

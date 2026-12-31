@@ -4,6 +4,8 @@ Write, review, and rewrite the text people read in an application: buttons, labe
 
 It removes robotic AI phrasing and literal translations, keeps every fact and placeholder, and corrects typography.
 
+The agent writes directly in a style inspired by a recognized norm: ASD-STE100 (Simplified Technical English) in English, and NF ISO 24495-1 (langage clair) in French. It follows about 70% of each norm and relaxes the rules that do not suit interface copy. The references list both sets. The skill does not certify compliance with either norm.
+
 ## Install
 
 ```sh
@@ -26,7 +28,7 @@ Name the command at the start of your request:
 - `fix the French checkout errors. The app uses vous.`
 - `write the empty state for saved searches, casual tone, English and French.`
 
-The agent settles four points before it writes anything: the language, the register, the audience, and the component. In French, casual copy uses “tu” and professional copy uses “vous”. A project style guide wins over the skill when they disagree.
+The agent settles four points before it writes anything: the language, the register, the primary reader, and the component. It rereads the result once as that reader. This is not a test with real readers. In French, casual copy uses “tu” and professional copy uses “vous”. A project style guide wins over the skill when they disagree.
 
 ## Copy checker
 
@@ -47,8 +49,8 @@ This command uses the Codex project path. Replace `.agents/skills/` with your ag
 | [SKILL.md](SKILL.md) | The entry point the agent reads first. |
 | [references/voice.md](references/voice.md) | The two registers and the AI-cadence patterns to remove. |
 | [references/patterns.md](references/patterns.md) | Guidance for each kind of component. |
-| [references/english.md](references/english.md) | English capitalization, contractions, punctuation, and plain words. |
-| [references/french.md](references/french.md) | “Tu” and “vous”, calques, typography, amounts, and inclusive phrasing. |
+| [references/english.md](references/english.md) | The rules inspired by ASD-STE100, English capitalization, contractions, punctuation, and plain words. |
+| [references/french.md](references/french.md) | The rules inspired by NF ISO 24495-1, “tu” and “vous”, calques, typography, amounts, and inclusive phrasing. |
 | [references/audit.md](references/audit.md) | The review procedure and the report format. |
 | [references/fix.md](references/fix.md) | The rewrite procedure and what must never change. |
 | [scripts/](scripts/) | The copy checker. |
